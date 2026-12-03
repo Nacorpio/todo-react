@@ -36,7 +36,7 @@ Other scripts:
 
 ## How data is saved
 
-_To be decided during planning._
+Tasks are saved in the browser's `localStorage` under the key `todo-react.tasks`. They stay on that browser and device only.
 
 ## Live demo
 

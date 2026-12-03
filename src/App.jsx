@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import CreateTaskDialog from './components/CreateTaskDialog.jsx'
 import TaskDetailsDialog from './components/TaskDetailsDialog.jsx'
 import TaskList from './components/TaskList.jsx'
 import { createSampleTasks } from './sampleTasks.js'
+import { loadTasks, saveTasks } from './storage.js'
 import { completeTask, removeTask } from './tasks.js'
 
 /**
@@ -11,11 +12,19 @@ import { completeTask, removeTask } from './tasks.js'
  * @returns 
  */
 function App() {
-  // Sample tasks appear only on the development server. The deployed app starts empty.
-  const [tasks, setTasks] = useState(() => (import.meta.env.DEV ? createSampleTasks() : []))
+  // Saved tasks are read once, before the first render. Sample tasks appear only on the
+  // development server when nothing has been saved yet.
+  const [tasks, setTasks] = useState(() =>
+    loadTasks(import.meta.env.DEV ? createSampleTasks() : []),
+  )
   const [isCreating, setIsCreating] = useState(false)
   const [openId, setOpenId] = useState(null)
   const openTask = tasks.find((task) => task.id === openId) ?? null
+
+  // Save after every change to the tasks.
+  useEffect(() => {
+    saveTasks(tasks)
+  }, [tasks])
 
   /*
     * Handles the creation of a new task by adding it to the current list of tasks.
