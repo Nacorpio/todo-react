@@ -153,3 +153,22 @@ export function groupTasks(tasks, today)
 
   return groups;
 }
+
+
+/**
+ * Returns a new array where the task with the id is completed.
+ * @param {*} tasks The current array of tasks.
+ * @param {*} id The id of the task to complete.
+ */
+export function completeTask(tasks, id) {
+  return tasks.map((task) => (task.id === id ? { ...task, completed: true } : task));
+}
+
+/**
+ * Returns a new array without the task with the id.
+ * @param {*} tasks The current array of tasks.
+ * @param {*} id The id of the task to remove.
+ */
+export function removeTask(tasks, id) {
+  return tasks.filter((task) => task.id !== id);
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildTask, groupTasks, toDateString, validateTask } from './tasks.js'
+import { buildTask, completeTask, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
 
 const today = '2026-12-03'
 
@@ -123,5 +123,32 @@ describe('buildTask', () => {
       color: '#3d7be8',
       completed: false,
     })
+  })
+})
+
+const twoTasks = [
+  { id: 'a', completed: false },
+  { id: 'b', completed: false },
+]
+
+describe('completeTask', () => {
+  it('completes only the task with the id', () => {
+    expect(completeTask(twoTasks, 'b')).toEqual([
+      { id: 'a', completed: false },
+      { id: 'b', completed: true },
+    ])
+  })
+
+  it('does not change the original array or tasks', () => {
+    completeTask(twoTasks, 'b')
+
+    expect(twoTasks[1].completed).toBe(false)
+  })
+})
+
+describe('removeTask', () => {
+  it('removes only the task with the id', () => {
+    expect(removeTask(twoTasks, 'a')).toEqual([{ id: 'b', completed: false }])
+    expect(twoTasks).toHaveLength(2)
   })
 })

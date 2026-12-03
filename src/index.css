@@ -111,3 +111,30 @@ dialog {
   justify-content: flex-end;
   gap: 0.5rem;
 }
+
+.details-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.details-description {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+dd {
+  margin: 0;
+}
+
+.actions {
+  flex-wrap: wrap;
+}

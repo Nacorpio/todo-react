@@ -1,0 +1,61 @@
+import { useEffect, useRef } from 'react'
+
+/**
+ * Shows the details of one task, with actions to complete or delete it.
+ * The dialog is open when `task` is set.
+ * @param {*} props The props: task, onComplete, onDelete and onClose.
+ */
+function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
+  const dialogRef = useRef(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+
+    if (task && !dialog.open) dialog.showModal()
+    if (!task && dialog.open) dialog.close()
+  }, [task])
+
+  function handleComplete() {
+    onComplete(task.id)
+    onClose()
+  }
+
+  function handleDelete() {
+    if (!window.confirm(`Delete "${task.title}"?`)) return
+
+    onDelete(task.id)
+    onClose()
+  }
+
+  return (
+    <dialog ref={dialogRef} onClose={onClose}>
+      {task && (
+        <div className="task-form">
+          <h2 className="details-title">
+            <span className="task-color" style={{ backgroundColor: task.color }} />
+            <span className="task-title">{task.title}</span>
+          </h2>
+          <p className="details-description">{task.description || 'No description.'}</p>
+          <dl>
+            <dt>Start date</dt>
+            <dd>{task.startDate || 'None'}</dd>
+            <dt>Due date</dt>
+            <dd>{task.dueDate || 'None'}</dd>
+            <dt>Status</dt>
+            <dd>{task.completed ? 'Completed' : 'Not completed'}</dd>
+          </dl>
+
+          <div className="actions">
+            <button type="button" onClick={handleDelete}>Delete</button>
+            <button type="button" onClick={onClose}>Close</button>
+            {!task.completed && (
+              <button type="button" onClick={handleComplete}>Mark as complete</button>
+            )}
+          </div>
+        </div>
+      )}
+    </dialog>
+  )
+}
+
+export default TaskDetailsDialog
