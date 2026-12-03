@@ -216,6 +216,20 @@ export function completeTask(tasks, id)
 }
 
 /**
+ * Describes how many of the tasks are completed.
+ * @param {*} tasks All tasks.
+ * @returns The progress text, or an empty string when there are no tasks.
+ */
+export function describeProgress(tasks) {
+  if (tasks.length === 0) return ''
+
+  const done = tasks.filter((task) => task.completed).length
+  if (done === tasks.length) return 'All tasks completed'
+
+  return `${done} of ${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'} completed`
+}
+
+/**
  * Asks the user to confirm that a task should be deleted.
  * @param {*} task The task about to be deleted.
  * @returns True if the user confirms.

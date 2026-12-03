@@ -4,7 +4,7 @@ import TaskDetailsDialog from './components/TaskDetailsDialog.jsx'
 import TaskList from './components/TaskList.jsx'
 import { createSampleTasks } from './sampleTasks.js'
 import { loadTasks, saveTasks } from './storage.js'
-import { completeTask, removeTask } from './tasks.js'
+import { completeTask, describeProgress, removeTask } from './tasks.js'
 
 /**
  * Functional component representing the main application. 
@@ -53,6 +53,7 @@ function App() {
   return (
     <main>
       <h1>To-Do List</h1>
+      {tasks.length > 0 && <p className="progress">{describeProgress(tasks)}</p>}
       <TaskList
         tasks={tasks}
         onOpen={setOpenId}

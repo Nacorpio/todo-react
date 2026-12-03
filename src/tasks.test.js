@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getDueStatus, getStartStatus } from './utils/taskDates.js'
-import { buildTask, completeTask, filterByTitle, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
+import { buildTask, completeTask, describeProgress, filterByTitle, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
 
 const today = '2026-12-03'
 
@@ -100,6 +100,20 @@ describe('filterByTitle', () => {
 
   it('finds nothing for text that no title contains', () => {
     expect(titles('coffee')).toEqual([])
+  })
+})
+
+describe('describeProgress', () => {
+  const done = { completed: true }
+  const open = { completed: false }
+
+  it.each([
+    [[], ''],
+    [[open], '0 of 1 task completed'],
+    [[done, open, open], '1 of 3 tasks completed'],
+    [[done, done], 'All tasks completed'],
+  ])('describes %j', (list, text) => {
+    expect(describeProgress(list)).toBe(text)
   })
 })
 
