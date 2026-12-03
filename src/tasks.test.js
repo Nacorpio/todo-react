@@ -70,6 +70,22 @@ describe('groupTasks', () => {
   })
 })
 
+describe('sorting by due date', () => {
+  const dueDates = (list) => list.map((t) => t.dueDate)
+
+  it('puts the oldest overdue task first', () => {
+    const groups = groupTasks([task('2026-12-02'), task('2026-11-20')], today)
+
+    expect(dueDates(groups.overdue)).toEqual(['2026-11-20', '2026-12-02'])
+  })
+
+  it('puts pending tasks without a due date last', () => {
+    const groups = groupTasks([task(''), task('2026-12-10'), task('2026-12-05')], today)
+
+    expect(dueDates(groups.pending)).toEqual(['2026-12-05', '2026-12-10', ''])
+  })
+})
+
 describe('toDateString', () => {
   it('uses the local date just after midnight', () => {
     expect(toDateString(new Date(2026, 11, 3, 0, 30))).toBe('2026-12-03')

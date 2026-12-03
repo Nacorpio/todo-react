@@ -103,6 +103,23 @@ function byStartDate(today) {
 }
 
 /**
+ * Creates a comparer that sorts tasks by due date, earliest first. Tasks without a due date go last.
+ * @returns A compare function for Array.sort.
+ */
+function byDueDate() {
+  return (a, b) => 
+  {
+    if (hasDueDate(a) && hasDueDate(b)) 
+      return a.dueDate.localeCompare(b.dueDate)
+
+    if (hasDueDate(a)) return -1
+    if (hasDueDate(b)) return 1
+
+    return 0
+  }
+}
+
+/**
  * Returns the group name for a task based on its status and due date.
  * @param {*} task The task object to evaluate.
  * @param {*} today The current date in "YYYY-MM-DD" format.
@@ -154,6 +171,10 @@ export function groupTasks(tasks, today)
   for (const task of tasks) {
     groups[groupNameFor(task, today)].push(task)
   }
+
+  // Sort the overdue and pending tasks by due date, earliest first.
+  groups.overdue.sort(byDueDate());
+  groups.pending.sort(byDueDate());
 
   // Sort the upcoming tasks by start date, earliest first.
   groups.upcoming.sort(byStartDate(today));
