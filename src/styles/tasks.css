@@ -43,9 +43,14 @@
     var(--shadow-card);
 }
 
-/* The raised tab has the usual pill color, so its count needs a lighter one. */
+/* Counts in the tabs: light gray in the sunken row, solid light on the raised tab. */
+.tab .count {
+  background: rgb(255 255 255 / 18%);
+}
+
 .tab[aria-pressed='true'] .count {
-  background: rgb(255 255 255 / 16%);
+  color: var(--bg-bottom);
+  background: var(--text);
 }
 
 /* Quiet group headings, so the tasks stand out. */
