@@ -239,6 +239,18 @@ export function confirmDelete(task) {
 }
 
 /**
+ * Returns a new array where the task with the id is no longer completed.
+ * @param {*} tasks The current array of tasks.
+ * @param {*} id The id of the task to reopen.
+ * @returns The new array of tasks.
+ */
+export function reopenTask(tasks, id) {
+  return tasks.map((task) =>
+    task.id === id ? { ...task, completed: false, completedDate: '' } : task,
+  )
+}
+
+/**
  * Returns a new array without the task with the id.
  * @param {*} tasks The current array of tasks.
  * @param {*} id The id of the task to remove.

@@ -6,9 +6,9 @@ import { getTaskDuration, getDueStatus } from '../utils/taskDates'
 /**
  * Shows the details of one task, with actions to complete or delete it.
  * The dialog is open when `task` is set.
- * @param {*} props The props: task, onComplete, onDelete and onClose.
+ * @param {*} props The props: task, onComplete, onReopen, onDelete and onClose.
  */
-function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
+function TaskDetailsDialog({ task, onComplete, onReopen, onDelete, onClose }) {
   const dialogRef = useRef(null)
   const today = useToday()
 
@@ -23,6 +23,11 @@ function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
 
   function handleComplete() {
     onComplete(task.id)
+    onClose()
+  }
+
+  function handleReopen() {
+    onReopen(task.id)
     onClose()
   }
 
@@ -83,7 +88,9 @@ function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
           <div className="actions">
             <button type="button" className="danger" onClick={handleDelete}>Delete</button>
             <button type="button" onClick={onClose}>Close</button>
-            {!task.completed && (
+            {task.completed ? (
+              <button type="button" className="accent" onClick={handleReopen}>Undo completion</button>
+            ) : (
               <button type="button" className="accent" onClick={handleComplete}>Mark as complete</button>
             )}
           </div>

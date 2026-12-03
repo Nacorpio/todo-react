@@ -20,12 +20,13 @@ function dateClassName(task, today) {
  * @param {Object} props.task The task object containing id, title, color, and dueDate.
  * @param {function} props.onOpen The callback function to call when the task item is clicked.
  * @param {function} props.onComplete The callback function to call when the complete button is pressed.
+ * @param {function} props.onReopen The callback function to call when a completed task is reopened.
  * @param {function} props.onDelete The callback function to call when the task is deleted.
  * @param {boolean} [props.showStartDate] Whether to show the start date.
  * @param {string} props.today Today's date in "YYYY-MM-DD" format.
- * @returns The task item element as a list item with buttons to open, complete and delete the task.
+ * @returns The task item element as a list item with buttons to open, complete or reopen, and delete the task.
  */
-function TaskItem({ task, onOpen, onComplete, onDelete, showStartDate, today }) 
+function TaskItem({ task, onOpen, onComplete, onReopen, onDelete, showStartDate, today }) 
 {
   // Determine the label to display for the task's date based on whether to show the start date or due date.
   const dateLabel = showStartDate
@@ -52,7 +53,17 @@ function TaskItem({ task, onOpen, onComplete, onDelete, showStartDate, today })
       </button>
       {/* Shown while the row is hovered or has keyboard focus. */}
       <div className="task-actions">
-        {!task.completed && (
+        {task.completed ? (
+          <button
+            type="button"
+            className="task-action reopen"
+            title="Undo completion"
+            aria-label={`Undo completion of "${task.title}"`}
+            onClick={() => onReopen(task.id)}
+          >
+            ↺
+          </button>
+        ) : (
           <button
             type="button"
             className="task-action complete"

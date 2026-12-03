@@ -153,6 +153,15 @@ summary {
   background: var(--accent-hover);
 }
 
+.task-action.reopen {
+  background: var(--surface-hover);
+  border: 1px solid var(--border-hover);
+}
+
+.task-action.reopen:hover {
+  background: var(--border);
+}
+
 .task-action.delete {
   background: var(--danger);
 }

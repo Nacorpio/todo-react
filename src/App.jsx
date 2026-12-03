@@ -4,7 +4,7 @@ import TaskDetailsDialog from './components/TaskDetailsDialog.jsx'
 import TaskList from './components/TaskList.jsx'
 import { createSampleTasks } from './sampleTasks.js'
 import { loadTasks, saveTasks } from './storage.js'
-import { completeTask, describeProgress, removeTask } from './tasks.js'
+import { completeTask, describeProgress, removeTask, reopenTask } from './tasks.js'
 
 /**
  * Functional component representing the main application. 
@@ -46,6 +46,10 @@ function App() {
     updateTasks((current) => completeTask(current, id))
   }
 
+  function handleReopen(id) {
+    updateTasks((current) => reopenTask(current, id))
+  }
+
   function handleDelete(id) {
     updateTasks((current) => removeTask(current, id))
   }
@@ -58,6 +62,7 @@ function App() {
         tasks={tasks}
         onOpen={setOpenId}
         onComplete={handleComplete}
+        onReopen={handleReopen}
         onDelete={handleDelete}
       />
       <div className="create-bar">
@@ -73,6 +78,7 @@ function App() {
       <TaskDetailsDialog
         task={openTask}
         onComplete={handleComplete}
+        onReopen={handleReopen}
         onDelete={handleDelete}
         onClose={() => setOpenId(null)}
       />

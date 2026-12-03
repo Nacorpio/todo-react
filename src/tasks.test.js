@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getDueStatus, getStartStatus } from './utils/taskDates.js'
-import { buildTask, completeTask, describeProgress, filterByTitle, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
+import { buildTask, completeTask, describeProgress, filterByTitle, reopenTask, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
 
 const today = '2026-12-03'
 
@@ -114,6 +114,23 @@ describe('describeProgress', () => {
     [[done, done], 'All tasks completed'],
   ])('describes %j', (list, text) => {
     expect(describeProgress(list)).toBe(text)
+  })
+})
+
+describe('reopenTask', () => {
+  const list = [
+    { id: 'a', completed: true, completedDate: '2026-12-01' },
+    { id: 'b', completed: true, completedDate: '2026-12-02' },
+  ]
+
+  it('opens only the chosen task and clears its completed date', () => {
+    expect(reopenTask(list, 'a')).toEqual([{ id: 'a', completed: false, completedDate: '' }, list[1]])
+  })
+
+  it('does not change the original tasks', () => {
+    reopenTask(list, 'a')
+
+    expect(list[0].completed).toBe(true)
   })
 })
 
