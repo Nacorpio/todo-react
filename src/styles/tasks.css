@@ -1,17 +1,17 @@
 /* Task groups and task items. */
-/* The tabs and the tasks they show share one darker panel. */
+/* The tabs and the tasks they show. */
 .task-panel {
   margin-top: 0.5rem;
-  padding: 0.25rem 1rem 0.75rem;
-  background: var(--panel);
-  border-radius: 0.75rem;
 }
 
 /* Tabs for the active and completed tasks. */
 .tabs {
   display: flex;
   margin-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border);
+  /* Keeps the hover color inside the rounded corners. */
+  overflow: hidden;
+  background: var(--tab-bar);
+  border-radius: 0.5rem;
 }
 
 .tab {
@@ -288,10 +288,6 @@
 
 /* On narrow screens the date goes under the title, so the title keeps its width. */
 @media (max-width: 30rem) {
-  .task-panel {
-    padding-inline: 0.625rem;
-  }
-
   .task-item {
     flex-direction: column;
     align-items: flex-start;
