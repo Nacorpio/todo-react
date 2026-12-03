@@ -51,7 +51,7 @@ describe('toDateString', () => {
   })
 })
 
-const input = { title: 'Buy milk', description: '', dueDate: '', color: '#3d7be8' }
+const input = { title: 'Buy milk', description: '', startDate: '', dueDate: '', color: '#3d7be8' }
 
 describe('validateTask', () => {
   it('accepts a title with no description or due date', () => {
@@ -71,6 +71,23 @@ describe('validateTask', () => {
   })
 })
 
+describe('validateTask start date', () => {
+  it.each([
+    ['2026-12-04', '2026-12-10'],
+    ['2026-12-10', '2026-12-10'],
+    ['2026-12-04', ''],
+    ['', '2026-12-10'],
+  ])('accepts start %j with due %j', (startDate, dueDate) => {
+    expect(validateTask({ ...input, startDate, dueDate }, today)).toEqual({})
+  })
+
+  it('rejects a start date after the due date', () => {
+    const errors = validateTask({ ...input, startDate: '2026-12-11', dueDate: '2026-12-10' }, today)
+
+    expect(errors).toHaveProperty('dueDate')
+  })
+})
+
 describe('buildTask', () => {
   it('trims text and starts as not completed', () => {
     const built = buildTask({ ...input, title: '  Buy milk  ', description: ' two litres ' }, 'id-1')
@@ -79,6 +96,7 @@ describe('buildTask', () => {
       id: 'id-1',
       title: 'Buy milk',
       description: 'two litres',
+      startDate: '',
       dueDate: '',
       color: '#3d7be8',
       completed: false,

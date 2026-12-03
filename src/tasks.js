@@ -1,5 +1,8 @@
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
+/**
+ * The default color for a new task, used when no color is specified.
+ */
 export const DEFAULT_COLOR = '#3d7be8'
 
 /**
@@ -8,17 +11,25 @@ export const DEFAULT_COLOR = '#3d7be8'
  * @param {*} today The current date in "YYYY-MM-DD" format.
  * @returns An object with one error message per invalid field. Empty when all values are valid.
  */
-export function validateTask(input, today)
-{
-  const errors = {}
+export function validateTask(input, today) {
+  const errors = {};
 
-  if (input.title.trim() === '') errors.title = 'Enter a title.'
+  if (input.title.trim() === '')
+    errors.title = 'Enter a title.';
 
-  if (input.dueDate !== '' && input.dueDate < today) {
-    errors.dueDate = 'Choose today or a later date, or leave it empty.'
+  if (input.startDate !== '' && input.startDate < today) {
+    errors.startDate = 'Choose today or a later date, or leave it empty.';
   }
 
-  return errors
+  if (input.dueDate !== '' && input.startDate !== '' && input.dueDate < input.startDate) {
+    errors.dueDate = 'Choose a due date that is the same or later than the start date.';
+  }
+
+  if (input.dueDate !== '' && input.dueDate < today) {
+    errors.dueDate = 'Choose today or a later date, or leave it empty.';
+  }
+
+  return errors;
 }
 
 /**
@@ -27,16 +38,16 @@ export function validateTask(input, today)
  * @param {*} id The unique id of the new task.
  * @returns The new task, not completed.
  */
-export function buildTask(input, id)
-{
+export function buildTask(input, id) {
   return {
     id,
     title: input.title.trim(),
     description: input.description.trim(),
+    startDate: input.startDate,
     dueDate: input.dueDate,
     color: input.color,
     completed: false,
-  }
+  };
 }
 
 /**
@@ -44,13 +55,13 @@ export function buildTask(input, id)
  * @param {*} date The Date object to convert to a string.
  * @returns The date string in "YYYY-MM-DD" format.
  */
-export function toDateString(date) 
-{
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
+export function toDateString(date) {
+  const year = date.getFullYear();
 
-  return `${year}-${month}-${day}`
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
 }
 
 /**
@@ -58,9 +69,21 @@ export function toDateString(date)
  * @param {*} task The task object to check.
  * @returns True if the task has a valid due date, false otherwise.
  */
-function hasDueDate(task) 
-{
+function hasDueDate(task) {
   return DATE_PATTERN.test(task.dueDate)
+}
+
+/**
+ * Returns the start date of a task as a string in "YYYY-MM-DD" format. 
+ * If the task has no valid start date, it returns today's date.
+ * @param {*} task The task object to get the start date from.
+ * @param {*} today The current date in "YYYY-MM-DD" format.
+ * @returns The start date string in "YYYY-MM-DD" format, or today's date if the task has no valid start date.
+ */
+function getStartDate(task, today) {
+  return DATE_PATTERN.test(task.startDate)
+    ? task.startDate
+    : today;
 }
 
 /**
@@ -69,10 +92,9 @@ function hasDueDate(task)
  * @param {*} today The current date in "YYYY-MM-DD" format.
  * @returns The group name for the task: 'completed', 'overdue', 'dueToday', or 'pending'.
  */
-function groupNameFor(task, today) 
-{
+function groupNameFor(task, today) {
   if (task.completed) return 'completed'
-  
+
   if (!hasDueDate(task)) return 'pending'
 
   if (task.dueDate < today) return 'overdue'
@@ -87,9 +109,14 @@ function groupNameFor(task, today)
  * @param {*} today The current date in "YYYY-MM-DD" format.
  * @returns The grouped tasks object with keys: 'overdue', 'dueToday', 'pending', and 'completed'.
  */
-export function groupTasks(tasks, today) 
-{
-  const groups = { overdue: [], dueToday: [], pending: [], completed: [] }
+export function groupTasks(tasks, today) {
+  const groups =
+  {
+    overdue: [],
+    dueToday: [],
+    pending: [],
+    completed: []
+  }
 
   for (const task of tasks) {
     groups[groupNameFor(task, today)].push(task)
