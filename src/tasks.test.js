@@ -31,12 +31,34 @@ describe('groupTasks', () => {
     },
   )
 
-  it('returns four empty groups for no tasks', () => {
+  it('puts an open task with a future start date in upcoming', () => {
+    const later = { ...task('2026-12-10'), startDate: '2026-12-05' }
+
+    expect(groupOf(later)).toEqual(['upcoming'])
+  })
+
+  it('puts a task with a future start date and no due date in upcoming', () => {
+    const later = { ...task(''), startDate: '2026-12-05' }
+
+    expect(groupOf(later)).toEqual(['upcoming'])
+  })
+
+  it('sorts upcoming tasks by start date', () => {
+    const tasks = [
+      { ...task(''), id: 'later', startDate: '2026-12-20' },
+      { ...task(''), id: 'sooner', startDate: '2026-12-05' },
+    ]
+
+    expect(groupTasks(tasks, today).upcoming.map((t) => t.id)).toEqual(['sooner', 'later'])
+  })
+
+  it('returns five empty groups for no tasks', () => {
     expect(groupTasks([], today)).toEqual({
       overdue: [],
       dueToday: [],
       pending: [],
       completed: [],
+      upcoming: [],
     })
   })
 })

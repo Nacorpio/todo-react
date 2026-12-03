@@ -10,10 +10,11 @@ A To-Do List for people who want to keep track of a set of tasks. This is the Mo
 
 - One main view: the task list, with a "Create new Task" button under it.
 - "Create new Task" opens a dialog with title, description, start date (optional), due date and color.
-- The list has four groups:
+- The list has five groups:
   - **Overdue**: not completed, due date is earlier than today.
   - **Due today**: not completed, due date is today.
   - **Pending**: not completed, due date is later or missing.
+  - **Upcoming**: not completed, start date is later than today, with or without a due date. Sorted by start date.
   - **Completed**: collapsed by default.
 - Opening a task shows its details and a "Mark as complete" button. Every task is completed by hand.
 - Tasks are saved in `localStorage` and are still there after the browser is closed.

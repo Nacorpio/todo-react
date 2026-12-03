@@ -87,27 +87,40 @@ function getStartDate(task, today) {
 }
 
 /**
+ * Compares two tasks by start date, earliest first.
+ * @param {*} today The current date in "YYYY-MM-DD" format.
+ * @returns A compare function for Array.sort.
+ */
+function byStartDate(today) {
+  return (a, b) => getStartDate(a, today).localeCompare(getStartDate(b, today));
+}
+
+/**
  * Returns the group name for a task based on its status and due date.
  * @param {*} task The task object to evaluate.
  * @param {*} today The current date in "YYYY-MM-DD" format.
- * @returns The group name for the task: 'completed', 'overdue', 'dueToday', or 'pending'.
+ * @returns The group name for the task: 'completed', 'upcoming', 'overdue', 'dueToday', or 'pending'.
  */
 function groupNameFor(task, today) {
-  if (task.completed) return 'completed'
+  if (task.completed) return 'completed';
 
-  if (!hasDueDate(task)) return 'pending'
+  if (getStartDate(task, today) > today)
+    return 'upcoming';
 
-  if (task.dueDate < today) return 'overdue'
-  if (task.dueDate === today) return 'dueToday'
+  if (!hasDueDate(task))
+    return 'pending';
 
-  return 'pending'
+  if (task.dueDate < today) return 'overdue';
+  if (task.dueDate === today) return 'dueToday';
+
+  return 'pending';
 }
 
 /**
  * Returns an object with the tasks grouped by their status.
  * @param {*} tasks The array of task objects to group.
  * @param {*} today The current date in "YYYY-MM-DD" format.
- * @returns The grouped tasks object with keys: 'overdue', 'dueToday', 'pending', and 'completed'.
+ * @returns The grouped tasks object with keys: 'overdue', 'dueToday', 'pending', 'upcoming', and 'completed'.
  */
 export function groupTasks(tasks, today) {
   const groups =
@@ -115,12 +128,15 @@ export function groupTasks(tasks, today) {
     overdue: [],
     dueToday: [],
     pending: [],
-    completed: []
-  }
+    completed: [],
+    upcoming: []
+  };
 
   for (const task of tasks) {
     groups[groupNameFor(task, today)].push(task)
   }
 
-  return groups
+  groups.upcoming.sort(byStartDate(today));
+
+  return groups;
 }

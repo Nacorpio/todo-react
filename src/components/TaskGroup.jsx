@@ -10,7 +10,7 @@ import TaskItem from './TaskItem.jsx'
  * @param {boolean} [props.collapsible=false] Whether the task group is collapsible or not.
  * @returns 
  */
-function TaskGroup({ title, tasks, emptyMessage, onOpen, collapsible = false }) 
+function TaskGroup({ title, tasks, emptyMessage, onOpen, showStartDate, collapsible = false }) 
 {
   /*
     * If there are no tasks in the group, display the empty message.
@@ -22,7 +22,7 @@ function TaskGroup({ title, tasks, emptyMessage, onOpen, collapsible = false })
     ) : (
       <ul className="task-list">
         {tasks.map((task) => (
-          <TaskItem key={task.id} task={task} onOpen={onOpen} />
+          <TaskItem key={task.id} task={task} onOpen={onOpen} showStartDate={showStartDate} />
         ))}
       </ul>
     )

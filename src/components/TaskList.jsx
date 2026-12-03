@@ -36,6 +36,13 @@ function TaskList({ tasks, onOpen })
         onOpen={onOpen}
       />
       <TaskGroup
+        title="Upcoming"
+        tasks={groups.upcoming}
+        emptyMessage="No upcoming tasks."
+        onOpen={onOpen}
+        showStartDate
+      />
+      <TaskGroup
         title="Completed"
         tasks={groups.completed}
         emptyMessage="No completed tasks yet."
