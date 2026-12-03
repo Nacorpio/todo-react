@@ -1,3 +1,4 @@
+import { confirmDelete } from '../tasks.js'
 import { getDueStatus, getStartStatus, isDueToday, isOverdue } from '../utils/taskDates'
 
 /**
@@ -18,11 +19,12 @@ function dateClassName(task) {
  * @param {*} props The properties for the TaskItem component.
  * @param {Object} props.task The task object containing id, title, color, and dueDate.
  * @param {function} props.onOpen The callback function to call when the task item is clicked.
- * @param {function} props.onComplete The callback function to call when the checkbox is checked.
+ * @param {function} props.onComplete The callback function to call when the complete button is pressed.
+ * @param {function} props.onDelete The callback function to call when the task is deleted.
  * @param {boolean} [props.showStartDate] Whether to show the start date.
- * @returns The task item element as a list item containing a checkbox and a button.
+ * @returns The task item element as a list item with buttons to open, complete and delete the task.
  */
-function TaskItem({ task, onOpen, onComplete, showStartDate }) 
+function TaskItem({ task, onOpen, onComplete, onDelete, showStartDate }) 
 {
   // Determine the label to display for the task's date based on whether to show the start date or due date.
   const dateLabel = showStartDate
@@ -31,28 +33,45 @@ function TaskItem({ task, onOpen, onComplete, showStartDate })
       ? getDueStatus(task)
       : null
 
+  function handleDelete() {
+    if (confirmDelete(task)) onDelete(task.id)
+  }
+
   return (
-    <li className="task-row">
-      <input
-        type="checkbox"
-        className="task-check"
-        aria-label={`Mark "${task.title}" as complete`}
-        checked={task.completed}
-        disabled={task.completed}
-        onChange={() => onComplete(task.id)}
-      />
-      <button
-        type="button"
-        className={task.completed ? 'task-item completed' : 'task-item'}
-        style={{ '--task-color': task.color }}
-        onClick={() => onOpen(task.id)}
-      >
+    <li
+      className={task.completed ? 'task-row completed' : 'task-row'}
+      style={{ '--task-color': task.color }}
+    >
+      <button type="button" className="task-item" onClick={() => onOpen(task.id)}>
         <span className="task-title">{task.title}</span>
         {dateLabel && (
           <span className={dateClassName(task)}>{dateLabel}</span>
         )}
         {task.completed && <span className="task-completed">Completed</span>}
       </button>
+      {/* Shown while the row is hovered or has keyboard focus. */}
+      <div className="task-actions">
+        {!task.completed && (
+          <button
+            type="button"
+            className="task-action complete"
+            title="Mark as complete"
+            aria-label={`Mark "${task.title}" as complete`}
+            onClick={() => onComplete(task.id)}
+          >
+            ✓
+          </button>
+        )}
+        <button
+          type="button"
+          className="task-action delete"
+          title="Delete"
+          aria-label={`Delete "${task.title}"`}
+          onClick={handleDelete}
+        >
+          ✕
+        </button>
+      </div>
     </li>
   )
 }

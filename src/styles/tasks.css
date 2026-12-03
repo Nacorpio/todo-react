@@ -52,24 +52,21 @@ summary {
   color: var(--text);
 }
 
-/* Checkbox beside the button that opens the task. */
+/* A task row: the button that opens the task, plus its actions. */
 .task-row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   margin-bottom: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 0.4rem solid var(--task-color);
+  border-radius: 0.5rem;
 }
 
-.task-check {
-  flex: 0 0 auto;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0;
-  cursor: pointer;
-}
-
-.task-check:disabled {
-  cursor: default;
+.task-row:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+  border-left-color: var(--task-color);
 }
 
 .task-item {
@@ -82,29 +79,71 @@ summary {
   font: inherit;
   text-align: left;
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 0.4rem solid var(--task-color);
-  border-radius: 0.5rem;
+  background: none;
+  border: 0;
   cursor: pointer;
 }
 
-.task-item:hover {
-  background: var(--surface-hover);
-  border-color: var(--border-hover);
-  border-left-color: var(--task-color);
+/* The actions take no room until they are shown, so they can slide in. */
+.task-actions {
+  display: flex;
+  gap: 0.4rem;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.task-row:hover .task-actions,
+.task-row:focus-within .task-actions {
+  max-width: 7rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  opacity: 1;
+}
+
+/* Touch screens have no hover, so the actions are always shown there. */
+@media (hover: none) {
+  .task-actions {
+    max-width: 7rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+    opacity: 1;
+  }
+}
+
+.task-action {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--text);
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.task-action.complete {
+  background: var(--accent);
+}
+
+.task-action.complete:hover {
+  background: var(--accent-hover);
+}
+
+.task-action.delete {
+  background: var(--danger);
+}
+
+.task-action.delete:hover {
+  background: var(--danger-hover);
 }
 
 /* Finished tasks step back. */
-.task-item.completed {
+.task-row.completed {
   background: transparent;
 }
 
-.task-item.completed:hover {
+.task-row.completed:hover {
   background: var(--surface);
 }
 
-.task-item.completed .task-title {
+.task-row.completed .task-title {
   color: var(--text-muted);
   text-decoration: line-through;
 }
@@ -163,4 +202,19 @@ summary {
   color: var(--warning);
   background: rgb(255 190 60 / 18%);
   font-weight: bold;
+}
+
+/* On narrow screens the date goes under the title, so the title keeps its width. */
+@media (max-width: 30rem) {
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .task-item .task-title {
+    flex: none;
+    max-width: 100%;
+    margin-left: 0;
+  }
 }

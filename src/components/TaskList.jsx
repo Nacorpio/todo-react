@@ -9,10 +9,11 @@ import TaskGroup from './TaskGroup.jsx'
  * @param {*} props The properties for the TaskList component.
  * @param {Array} props.tasks The array of task objects to display in the list.
  * @param {function} props.onOpen The callback function to call when a task is opened.
- * @param {function} props.onComplete The callback function to call when a task is checked off.
+ * @param {function} props.onComplete The callback function to call when a task is completed from the list.
+ * @param {function} props.onDelete The callback function to call when a task is deleted from the list.
  * @returns The task list element containing grouped tasks.
  */
-function TaskList({ tasks, onOpen, onComplete }) 
+function TaskList({ tasks, onOpen, onComplete, onDelete }) 
 {
   const today = useToday()
   const [query, setQuery] = useState('')
@@ -28,7 +29,7 @@ function TaskList({ tasks, onOpen, onComplete })
 
   const matches = filterByTitle(tasks, query)
   const groups = groupTasks(matches, today)
-  const actions = { onOpen, onComplete }
+  const actions = { onOpen, onComplete, onDelete }
 
   return (
     <>

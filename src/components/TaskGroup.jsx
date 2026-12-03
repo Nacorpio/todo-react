@@ -6,12 +6,13 @@ import TaskItem from './TaskItem.jsx'
  * @param {string} props.title The title of the task group.
  * @param {Array} props.tasks The array of tasks to display in the group.
  * @param {function} props.onOpen The callback function to call when a task is opened.
- * @param {function} props.onComplete The callback function to call when a task is checked off.
+ * @param {function} props.onComplete The callback function to call when a task is completed from the list.
+ * @param {function} props.onDelete The callback function to call when a task is deleted from the list.
  * @param {boolean} [props.showStartDate=false] Whether to show the start date for tasks in the group.
  * @param {boolean} [props.collapsible=false] Whether the task group is collapsible or not.
  * @returns 
  */
-function TaskGroup({ title, tasks, onOpen, onComplete, showStartDate = false, collapsible = false }) 
+function TaskGroup({ title, tasks, onOpen, onComplete, onDelete, showStartDate = false, collapsible = false }) 
 {
   // Empty groups are not shown.
   if (tasks.length === 0) return null
@@ -24,6 +25,7 @@ function TaskGroup({ title, tasks, onOpen, onComplete, showStartDate = false, co
           task={task}
           onOpen={onOpen}
           onComplete={onComplete}
+          onDelete={onDelete}
           showStartDate={showStartDate}
         />
       ))}

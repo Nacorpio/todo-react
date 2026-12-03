@@ -45,7 +45,12 @@ function App() {
   return (
     <main>
       <h1>To-Do List</h1>
-      <TaskList tasks={tasks} onOpen={setOpenId} onComplete={handleComplete} />
+      <TaskList
+        tasks={tasks}
+        onOpen={setOpenId}
+        onComplete={handleComplete}
+        onDelete={handleDelete}
+      />
       <div className="create-bar">
         <button type="button" className="primary" onClick={() => setIsCreating(true)}>
           Create new Task

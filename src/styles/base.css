@@ -29,8 +29,22 @@ textarea {
     transform 0.15s;
 }
 
-.task-item:hover {
+.task-row {
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.task-row:hover {
   transform: translateY(-1px);
+}
+
+.task-actions {
+  transition:
+    max-width 0.2s,
+    padding 0.2s,
+    opacity 0.2s;
 }
 
 :focus-visible {

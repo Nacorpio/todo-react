@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { confirmDelete } from '../tasks.js'
 import { getTaskDuration, getDueStatus } from '../utils/taskDates'
 
 /**
@@ -24,7 +25,7 @@ function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
   }
 
   function handleDelete() {
-    if (!window.confirm(`Delete "${task.title}"?`)) return
+    if (!confirmDelete(task)) return
 
     onDelete(task.id)
     onClose()

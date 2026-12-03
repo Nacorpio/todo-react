@@ -216,6 +216,15 @@ export function completeTask(tasks, id)
 }
 
 /**
+ * Asks the user to confirm that a task should be deleted.
+ * @param {*} task The task about to be deleted.
+ * @returns True if the user confirms.
+ */
+export function confirmDelete(task) {
+  return window.confirm(`Delete "${task.title}"?`)
+}
+
+/**
  * Returns a new array without the task with the id.
  * @param {*} tasks The current array of tasks.
  * @param {*} id The id of the task to remove.
