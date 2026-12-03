@@ -56,10 +56,10 @@ button:active {
   z-index: 2;
   display: flex;
   gap: 0.5rem;
-  margin-top: -0.5rem;
-  padding: 0.5rem 0;
-  /* The same fixed gradient as the page, so the row has no visible edge. */
-  background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom)) fixed;
+  margin: -0.5rem -0.5rem 0;
+  padding: 0.5rem;
+  /* The same color as its container, so the row has no visible edge. */
+  background: var(--container);
 }
 
 .toolbar .primary,

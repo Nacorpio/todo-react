@@ -16,17 +16,27 @@ body {
 }
 
 main {
-  max-width: 40rem;
+  max-width: 42rem;
   margin: 0 auto;
   padding: 1rem;
 }
 
+/* The header and the rest of the page each sit in their own container. */
+.card {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--container);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-card);
+}
+
 /* Main heading */
-main > h1 {
+header h1 {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 2rem 0 1.5rem;
+  margin: 0;
   font-size: 1.75rem;
   letter-spacing: -0.02em;
   background: linear-gradient(90deg, var(--text), var(--text-muted));
@@ -40,9 +50,9 @@ main > h1 {
   height: 2.25rem;
 }
 
-/* Progress line, pulled up close to the heading. */
+/* Progress line under the heading. */
 .progress {
-  margin: -1.25rem 0 1.5rem;
+  margin: 0.25rem 0 0;
   color: var(--text-muted);
 }
 
@@ -53,7 +63,7 @@ main > h1 {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   color: var(--text-muted);
@@ -102,6 +112,17 @@ main > h1 {
 .footer a:hover {
   background: var(--accent);
   transform: translateY(-1px);
+}
+
+/* Narrow screens have less room to spare around the tasks. */
+@media (max-width: 30rem) {
+  main {
+    padding-inline: 0.5rem;
+  }
+
+  .content {
+    padding-inline: 0.625rem;
+  }
 }
 
 /* Motion and keyboard focus. */

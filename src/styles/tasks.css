@@ -164,7 +164,7 @@
 /* Narrow windows have no free margin, so the page makes room for the actions. */
 @media (hover: hover) and (max-width: 53rem) {
   main {
-    padding-right: 6.5rem;
+    padding-right: 4.5rem;
   }
 }
 
