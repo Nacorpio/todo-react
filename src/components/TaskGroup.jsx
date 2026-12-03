@@ -7,10 +7,11 @@ import TaskItem from './TaskItem.jsx'
  * @param {Array} props.tasks The array of tasks to display in the group.
  * @param {string} props.emptyMessage The message to display when there are no tasks in the group.
  * @param {function} props.onOpen The callback function to call when a task is opened.
+ * @param {boolean} [props.showStartDate=false] Whether to show the start date for tasks in the group.
  * @param {boolean} [props.collapsible=false] Whether the task group is collapsible or not.
  * @returns 
  */
-function TaskGroup({ title, tasks, emptyMessage, onOpen, showStartDate, collapsible = false }) 
+function TaskGroup({ title, tasks, emptyMessage, onOpen, showStartDate = false, collapsible = false }) 
 {
   /*
     * If there are no tasks in the group, display the empty message.

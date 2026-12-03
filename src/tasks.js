@@ -101,18 +101,27 @@ function byStartDate(today) {
  * @param {*} today The current date in "YYYY-MM-DD" format.
  * @returns The group name for the task: 'completed', 'upcoming', 'overdue', 'dueToday', or 'pending'.
  */
-function groupNameFor(task, today) {
+function groupNameFor(task, today) 
+{
+  // If the task is completed, it belongs to the 'completed' group.
   if (task.completed) return 'completed';
 
+  // If the task has a start date that is later than today, it belongs to the 'upcoming' group.
   if (getStartDate(task, today) > today)
     return 'upcoming';
 
+  // If the task has no due date, it belongs to the 'pending' group.
   if (!hasDueDate(task))
     return 'pending';
 
+  // If the task has a due date, determine its group based on the due date.
   if (task.dueDate < today) return 'overdue';
+
+  // If the task is due today, it belongs to the 'dueToday' group.
   if (task.dueDate === today) return 'dueToday';
 
+  // If the task is not completed, has a due date that is later than today, 
+  // and has a start date that is today or earlier, it belongs to the 'pending' group.
   return 'pending';
 }
 
@@ -122,7 +131,9 @@ function groupNameFor(task, today) {
  * @param {*} today The current date in "YYYY-MM-DD" format.
  * @returns The grouped tasks object with keys: 'overdue', 'dueToday', 'pending', 'upcoming', and 'completed'.
  */
-export function groupTasks(tasks, today) {
+export function groupTasks(tasks, today) 
+{
+  // Initialize the groups object with empty arrays for each group.
   const groups =
   {
     overdue: [],
@@ -132,10 +143,12 @@ export function groupTasks(tasks, today) {
     upcoming: []
   };
 
+  // Loop through the tasks and add each task to the appropriate group based on its status and due date.
   for (const task of tasks) {
     groups[groupNameFor(task, today)].push(task)
   }
 
+  // Sort the upcoming tasks by start date, earliest first.
   groups.upcoming.sort(byStartDate(today));
 
   return groups;
