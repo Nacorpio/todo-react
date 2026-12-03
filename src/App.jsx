@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import CreateTaskDialog from './components/CreateTaskDialog.jsx'
+import InfoStrip from './components/InfoStrip.jsx'
 import TaskDetailsDialog from './components/TaskDetailsDialog.jsx'
 import TaskList from './components/TaskList.jsx'
 import { createSampleTasks } from './sampleTasks.js'
 import { loadTasks, saveTasks } from './storage.js'
 import { completeTask, describeProgress, removeTask, reopenTask } from './tasks.js'
+import { useToday } from './useToday.js'
 
 /**
  * Functional component representing the main application. 
@@ -24,6 +26,7 @@ function App() {
   // Sample tasks are only placeholders, so nothing is saved until the user changes something.
   const [isDirty, setIsDirty] = useState(false)
   const openTask = tasks.find((task) => task.id === openId) ?? null
+  const today = useToday()
   const completedCount = tasks.filter((task) => task.completed).length
 
   // Save after every change to the tasks.
@@ -74,6 +77,7 @@ function App() {
           </div>
         )}
       </header>
+      <InfoStrip tasks={tasks} today={today} onOpen={setOpenId} />
       <div className="card content">
         <TaskList
           tasks={tasks}

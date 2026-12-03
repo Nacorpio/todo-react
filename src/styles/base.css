@@ -157,6 +157,66 @@ header h1 {
   transform: translateY(-1px);
 }
 
+/* Today's date on the left, the next deadline on the right. */
+.info-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.info-strip p {
+  margin: 0;
+}
+
+.info-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.info-next {
+  min-width: 0;
+  margin-left: auto;
+  text-align: right;
+}
+
+.next-task {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  max-width: 100%;
+  padding: 0;
+  color: var(--text);
+  text-align: right;
+  background: none;
+  border: 0;
+}
+
+.next-title {
+  overflow-wrap: anywhere;
+}
+
+.next-task:hover .next-title {
+  text-decoration: underline;
+}
+
+.next-due {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Amber only when it is urgent, matching the pills. */
+.next-due.today {
+  color: var(--warning);
+}
+
 /* Narrow screens have less room to spare around the tasks. */
 @media (max-width: 30rem) {
   main {

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getDueStatus, getStartStatus } from './utils/taskDates.js'
-import { buildTask, completeTask, describeProgress, filterByTitle, reopenTask, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
+import { buildTask, completeTask, describeProgress, filterByTitle, findNextDeadline, reopenTask, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
 
 const today = '2026-12-03'
 
@@ -18,6 +18,24 @@ function groupOf(oneTask) {
   const groups = groupTasks([oneTask], today)
   return Object.keys(groups).filter((name) => groups[name].length === 1)
 }
+
+describe('findNextDeadline', () => {
+  it('picks the open task due soonest, counting today', () => {
+    const tasks = [task('2026-12-09'), task('2026-12-03'), task('2026-12-05')]
+
+    expect(findNextDeadline(tasks, today).dueDate).toBe('2026-12-03')
+  })
+
+  it('skips overdue, completed, and undated tasks', () => {
+    const tasks = [task('2026-12-01'), task('2026-12-04', true), task(''), task('2026-12-08')]
+
+    expect(findNextDeadline(tasks, today).dueDate).toBe('2026-12-08')
+  })
+
+  it('returns null when nothing is coming up', () => {
+    expect(findNextDeadline([task('2026-12-01'), task('')], today)).toBeNull()
+  })
+})
 
 describe('groupTasks', () => {
   it.each([

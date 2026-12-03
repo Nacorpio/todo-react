@@ -260,3 +260,17 @@ export function removeTask(tasks, id)
 {
   return tasks.filter((task) => task.id !== id);
 }
+
+/**
+ * Finds the open task with the nearest due date, today or later.
+ * @param {Array} tasks The tasks to search.
+ * @param {string} today The current date in "YYYY-MM-DD" format.
+ * @returns The task, or null when no deadline is coming up.
+ */
+export function findNextDeadline(tasks, today) {
+  const comingUp = tasks.filter(
+    (task) => !task.completed && hasDueDate(task) && task.dueDate >= today,
+  )
+
+  return comingUp.sort(byDueDate())[0] ?? null
+}
