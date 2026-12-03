@@ -60,7 +60,7 @@ function App() {
 
   return (
     <main>
-      <header className="card">
+      <header className="card site-header">
         <h1>
           {/* Decorative, so the alt text is empty. The same file is the tab icon. */}
           <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />

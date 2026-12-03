@@ -50,9 +50,17 @@ header h1 {
   height: 2.25rem;
 }
 
-/* Progress line under the heading. */
+/* The title on the left, the progress on the right. A narrow screen wraps the
+   progress onto its own line, still to the right. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
 .progress {
-  margin: 0.25rem 0 0;
+  margin: 0 0 0 auto;
   color: var(--text-muted);
 }
 
