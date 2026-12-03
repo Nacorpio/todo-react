@@ -4,7 +4,6 @@
   margin-top: 0.5rem;
   padding: 0.25rem 1rem 0.75rem;
   background: var(--panel);
-  border: 1px solid var(--border);
   border-radius: 0.75rem;
 }
 
@@ -86,9 +85,6 @@
   padding: 3rem 1rem;
   text-align: center;
   color: var(--text-muted);
-  border: 1px dashed var(--border);
-  border-radius: 0.75rem;
-  background: rgb(255 255 255 / 2%);
 }
 
 .empty-state h2 {
