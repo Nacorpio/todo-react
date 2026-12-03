@@ -16,6 +16,7 @@ A to-do list for people who want to keep track of a set of tasks, and see at a g
 - Search tasks by title
 - See how many tasks are completed
 - Undo completing a task
+- Separate tabs for active and completed tasks
 - Overdue and pending tasks sorted by due date
 - Relative dates such as "Due tomorrow", plus duration and time left
 - Tasks are still there after a page reload

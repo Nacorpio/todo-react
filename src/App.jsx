@@ -19,6 +19,8 @@ function App() {
   )
   const [isCreating, setIsCreating] = useState(false)
   const [openId, setOpenId] = useState(null)
+  // The selected tab: 'active' or 'completed'.
+  const [view, setView] = useState('active')
   // Sample tasks are only placeholders, so nothing is saved until the user changes something.
   const [isDirty, setIsDirty] = useState(false)
   const openTask = tasks.find((task) => task.id === openId) ?? null
@@ -40,10 +42,12 @@ function App() {
   */
   function handleCreate(task) {
     updateTasks((current) => [...current, task])
+    setView('active') // Show the new task.
   }
 
   function handleComplete(id) {
     updateTasks((current) => completeTask(current, id))
+    setView('completed')
   }
 
   function handleReopen(id) {
@@ -60,6 +64,8 @@ function App() {
       {tasks.length > 0 && <p className="progress">{describeProgress(tasks)}</p>}
       <TaskList
         tasks={tasks}
+        view={view}
+        onViewChange={setView}
         onOpen={setOpenId}
         onComplete={handleComplete}
         onReopen={handleReopen}

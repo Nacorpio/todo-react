@@ -1,17 +1,39 @@
 /* Task groups and task items. */
+/* Tabs for the active and completed tasks. */
+.tabs {
+  display: flex;
+  margin: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  flex: 1;
+  padding: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+}
+
+.tab:hover {
+  color: var(--text);
+  background: rgb(255 255 255 / 4%);
+}
+
+.tab[aria-pressed='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent-hover);
+}
+
 /* Quiet group headings, so the tasks stand out. */
-.task-group h2,
-summary {
+.task-group h2 {
   margin: 1.5rem 0 0.75rem;
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
-}
-
-summary {
-  cursor: pointer;
 }
 
 .count {
