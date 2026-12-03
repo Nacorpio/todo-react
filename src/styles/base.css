@@ -62,9 +62,10 @@ header h1 {
 
 .progress {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: 0.35rem;
   margin-left: auto;
+  text-align: right;
   color: var(--text-muted);
 }
 
@@ -75,7 +76,7 @@ header h1 {
 /* The native bar is restyled, once for Chrome and Safari and once for Firefox. */
 .progress progress {
   appearance: none;
-  width: 7rem;
+  width: 100%;
   height: 0.4rem;
   overflow: hidden;
   background: rgb(255 255 255 / 14%);
