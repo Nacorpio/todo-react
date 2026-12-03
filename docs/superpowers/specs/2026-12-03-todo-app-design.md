@@ -10,8 +10,9 @@ A To-Do List for people who want to keep track of a set of tasks. This is the Mo
 
 - One main view: the task list, with a "Create new Task" button under it.
 - "Create new Task" opens a dialog with title, description, due date and color.
-- The list has three groups:
-  - **Due / overdue**: not completed, due date is today or earlier.
+- The list has four groups:
+  - **Overdue**: not completed, due date is earlier than today.
+  - **Due today**: not completed, due date is today.
   - **Pending**: not completed, due date is later or missing.
   - **Completed**: collapsed by default.
 - Opening a task shows its details and a "Mark as complete" button. Every task is completed by hand.
@@ -45,7 +46,7 @@ Editing a task, reopening a completed task, more task fields, search and filteri
 - `App` holds one array of tasks in state.
 - Task: `id`, `title`, `description`, `dueDate` (`"YYYY-MM-DD"` or empty), `color`, `completed`.
 - The group of a task is calculated while rendering. It is never stored.
-- Components: `App`, `TaskList`, `TaskGroup` (used three times), `TaskItem`, `CreateTaskDialog`, `TaskDetailsDialog`.
+- Components: `App`, `TaskList`, `TaskGroup` (used four times), `TaskItem`, `CreateTaskDialog`, `TaskDetailsDialog`.
 - All reading and writing of `localStorage` is in one file.
 - Layout works on desktop, tablet and mobile.
 
@@ -53,7 +54,7 @@ Editing a task, reopening a completed task, more task fields, search and filteri
 
 Each step ends with a working app and a commit.
 
-1. Show hard-coded tasks in the three groups.
+1. Show hard-coded tasks in the four groups.
 2. Create a task with the dialog.
 3. Open a task and mark it complete.
 4. Save and load with `localStorage`.
@@ -70,8 +71,10 @@ From "Project 4 – Selected Frontend Project": a defined idea and plan or wiref
 
 ```
 To-Do List
-├─ Due / overdue
+├─ Overdue
 │    [color] Title                 due date
+├─ Due today
+│    [color] Title
 ├─ Pending
 │    [color] Title                 due date or none
 ├─ ▸ Completed (collapsed)
