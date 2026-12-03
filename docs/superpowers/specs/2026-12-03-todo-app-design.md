@@ -1,6 +1,6 @@
 # To-Do List: design
 
-Status: waiting for approval. Due 2026-12-04.
+Status: approved 2026-12-03, including the proposed additions. Due 2026-12-04.
 
 ## Intent
 
@@ -17,7 +17,7 @@ A To-Do List for people who want to keep track of a set of tasks. This is the Mo
 - Opening a task shows its details and a "Mark as complete" button. Every task is completed by hand.
 - Tasks are saved in `localStorage` and are still there after the browser is closed.
 
-### Proposed additions (not yet confirmed)
+### Additions (confirmed)
 
 - Delete a task, with a confirmation.
 - Title is required. Whitespace alone does not count. Everything else is optional.
