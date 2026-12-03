@@ -50,10 +50,14 @@ header h1 {
   height: 2.25rem;
 }
 
+/* One container for the header, darker than the one below. It must come after .card. */
+.page-header {
+  background: var(--header);
+}
+
 /* The title on the left, the progress on the right. A narrow screen wraps the
    progress onto its own line, still to the right. */
 .site-header {
-  background: var(--header);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -164,7 +168,10 @@ header h1 {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem 1.5rem;
-  padding-block: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  /* The divider between the two sections of the header. */
+  border-top: 1px solid var(--border);
 }
 
 .info-strip p {

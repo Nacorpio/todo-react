@@ -27,7 +27,7 @@ function InfoStrip({ tasks, today, onOpen }) {
   const next = findNextDeadline(tasks, today)
 
   return (
-    <section className="card info-strip" aria-label="Overview">
+    <section className="info-strip" aria-label="Overview">
       <div>
         <p className="info-label">Today</p>
         <p>

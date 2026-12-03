@@ -64,20 +64,22 @@ function App() {
 
   return (
     <main>
-      <header className="card site-header">
-        <h1>
-          {/* Decorative, so the alt text is empty. The same file is the tab icon. */}
-          <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
-          To-Do List
-        </h1>
-        {tasks.length > 0 && (
-          <div className="progress">
-            <p>{describeProgress(tasks)}</p>
-            <progress value={completedCount} max={tasks.length} aria-label="Completed tasks" />
-          </div>
-        )}
+      <header className="card page-header">
+        <div className="site-header">
+          <h1>
+            {/* Decorative, so the alt text is empty. The same file is the tab icon. */}
+            <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
+            To-Do List
+          </h1>
+          {tasks.length > 0 && (
+            <div className="progress">
+              <p>{describeProgress(tasks)}</p>
+              <progress value={completedCount} max={tasks.length} aria-label="Completed tasks" />
+            </div>
+          )}
+        </div>
+        <InfoStrip tasks={tasks} today={today} onOpen={setOpenId} />
       </header>
-      <InfoStrip tasks={tasks} today={today} onOpen={setOpenId} />
       <div className="card content">
         <TaskList
           tasks={tasks}
