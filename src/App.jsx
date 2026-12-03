@@ -2,6 +2,7 @@ import { useState } from 'react'
 import CreateTaskDialog from './components/CreateTaskDialog.jsx'
 import TaskDetailsDialog from './components/TaskDetailsDialog.jsx'
 import TaskList from './components/TaskList.jsx'
+import { createSampleTasks } from './sampleTasks.js'
 import { completeTask, removeTask } from './tasks.js'
 
 /**
@@ -10,7 +11,8 @@ import { completeTask, removeTask } from './tasks.js'
  * @returns 
  */
 function App() {
-  const [tasks, setTasks] = useState([])
+  // Sample tasks appear only on the development server. The deployed app starts empty.
+  const [tasks, setTasks] = useState(() => (import.meta.env.DEV ? createSampleTasks() : []))
   const [isCreating, setIsCreating] = useState(false)
   const [openId, setOpenId] = useState(null)
   const openTask = tasks.find((task) => task.id === openId) ?? null
