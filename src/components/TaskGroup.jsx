@@ -10,9 +10,10 @@ import TaskItem from './TaskItem.jsx'
  * @param {function} props.onDelete The callback function to call when a task is deleted from the list.
  * @param {boolean} [props.showStartDate=false] Whether to show the start date for tasks in the group.
  * @param {boolean} [props.collapsible=false] Whether the task group is collapsible or not.
+ * @param {string} props.today Today's date in "YYYY-MM-DD" format.
  * @returns 
  */
-function TaskGroup({ title, tasks, onOpen, onComplete, onDelete, showStartDate = false, collapsible = false }) 
+function TaskGroup({ title, tasks, onOpen, onComplete, onDelete, showStartDate = false, collapsible = false, today }) 
 {
   // Empty groups are not shown.
   if (tasks.length === 0) return null
@@ -27,6 +28,7 @@ function TaskGroup({ title, tasks, onOpen, onComplete, onDelete, showStartDate =
           onComplete={onComplete}
           onDelete={onDelete}
           showStartDate={showStartDate}
+          today={today}
         />
       ))}
     </ul>

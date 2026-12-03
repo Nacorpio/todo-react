@@ -11,12 +11,25 @@ body {
   font-family: system-ui, sans-serif;
   color: var(--text);
   background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom)) fixed;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 main {
   max-width: 40rem;
   margin: 0 auto;
   padding: 1rem;
+}
+
+/* Main heading */
+main > h1 {
+  margin: 2rem 0 1.5rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--text), var(--text-muted));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Motion and keyboard focus. */
@@ -63,6 +76,7 @@ dialog[open] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

@@ -3,6 +3,10 @@ button {
   cursor: pointer;
 }
 
+button:active {
+  transform: scale(0.97);
+}
+
 .primary,
 .actions button {
   color: var(--text);

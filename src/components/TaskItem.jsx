@@ -6,9 +6,9 @@ import { getDueStatus, getStartStatus, isDueToday, isOverdue } from '../utils/ta
  * @param {*} task The task.
  * @returns The class names.
  */
-function dateClassName(task) {
-  if (isOverdue(task)) return 'task-date due-date'
-  if (isDueToday(task)) return 'task-date today-date'
+function dateClassName(task, today) {
+  if (isOverdue(task, today)) return 'task-date due-date'
+  if (isDueToday(task, today)) return 'task-date today-date'
 
   return 'task-date'
 }
@@ -22,15 +22,16 @@ function dateClassName(task) {
  * @param {function} props.onComplete The callback function to call when the complete button is pressed.
  * @param {function} props.onDelete The callback function to call when the task is deleted.
  * @param {boolean} [props.showStartDate] Whether to show the start date.
+ * @param {string} props.today Today's date in "YYYY-MM-DD" format.
  * @returns The task item element as a list item with buttons to open, complete and delete the task.
  */
-function TaskItem({ task, onOpen, onComplete, onDelete, showStartDate }) 
+function TaskItem({ task, onOpen, onComplete, onDelete, showStartDate, today }) 
 {
   // Determine the label to display for the task's date based on whether to show the start date or due date.
   const dateLabel = showStartDate
-    ? getStartStatus(task)
+    ? getStartStatus(task, today)
     : !task.completed && task.dueDate
-      ? getDueStatus(task)
+      ? getDueStatus(task, today)
       : null
 
   function handleDelete() {
@@ -45,7 +46,7 @@ function TaskItem({ task, onOpen, onComplete, onDelete, showStartDate })
       <button type="button" className="task-item" onClick={() => onOpen(task.id)}>
         <span className="task-title">{task.title}</span>
         {dateLabel && (
-          <span className={dateClassName(task)}>{dateLabel}</span>
+          <span className={dateClassName(task, today)}>{dateLabel}</span>
         )}
         {task.completed && <span className="task-completed">Completed</span>}
       </button>

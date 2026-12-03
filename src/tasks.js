@@ -1,3 +1,5 @@
+import { isDueToday, isOverdue } from './utils/taskDates.js'
+
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
 /**
@@ -29,9 +31,7 @@ export function validateTask(input, today) {
 
   if (input.dueDate !== '' && input.startDate !== '' && input.dueDate < input.startDate) {
     errors.dueDate = 'Choose a due date that is the same or later than the start date.';
-  }
-
-  if (input.dueDate !== '' && input.dueDate < today) {
+  } else if (input.dueDate !== '' && input.dueDate < today) {
     errors.dueDate = 'Choose today or a later date, or leave it empty.';
   }
 
@@ -138,11 +138,11 @@ function groupNameFor(task, today)
   if (!hasDueDate(task))
     return 'pending';
 
-  // If the task has a due date, determine its group based on the due date.
-  if (task.dueDate < today) return 'overdue';
+  // The date helpers decide overdue versus due today, so grouping and the
+  // date pills shown in the list always agree.
+  if (isOverdue(task, today)) return 'overdue';
 
-  // If the task is due today, it belongs to the 'dueToday' group.
-  if (task.dueDate === today) return 'dueToday';
+  if (isDueToday(task, today)) return 'dueToday';
 
   // If the task is not completed, has a due date that is later than today, 
   // and has a start date that is today or earlier, it belongs to the 'pending' group.

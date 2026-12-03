@@ -19,27 +19,35 @@ function App() {
   )
   const [isCreating, setIsCreating] = useState(false)
   const [openId, setOpenId] = useState(null)
+  // Sample tasks are only placeholders, so nothing is saved until the user changes something.
+  const [isDirty, setIsDirty] = useState(false)
   const openTask = tasks.find((task) => task.id === openId) ?? null
 
   // Save after every change to the tasks.
   useEffect(() => {
-    saveTasks(tasks)
-  }, [tasks])
+    if (isDirty) saveTasks(tasks)
+  }, [tasks, isDirty])
+
+  // Every change by the user goes through here, so that it also gets saved.
+  function updateTasks(change) {
+    setIsDirty(true)
+    setTasks(change)
+  }
 
   /*
     * Handles the creation of a new task by adding it to the current list of tasks.
     * @param {Object} task The new task object to add to the list.
   */
   function handleCreate(task) {
-    setTasks((current) => [...current, task])
+    updateTasks((current) => [...current, task])
   }
 
   function handleComplete(id) {
-    setTasks((current) => completeTask(current, id))
+    updateTasks((current) => completeTask(current, id))
   }
 
   function handleDelete(id) {
-    setTasks((current) => removeTask(current, id))
+    updateTasks((current) => removeTask(current, id))
   }
 
   return (

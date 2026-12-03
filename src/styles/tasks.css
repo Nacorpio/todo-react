@@ -46,10 +46,19 @@ summary {
   padding: 3rem 1rem;
   text-align: center;
   color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 2%);
 }
 
 .empty-state h2 {
   color: var(--text);
+  margin: 0 0 0.5rem;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.9375rem;
 }
 
 /* A task row: the task card, with its actions beside it. */
@@ -60,6 +69,11 @@ summary {
   display: flex;
   align-items: center;
   margin-bottom: 0.5rem;
+  animation: pop-in 0.25s ease-out;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(0.5rem) scale(0.98); }
 }
 
 .task-item {
@@ -74,11 +88,12 @@ summary {
   font: inherit;
   text-align: left;
   color: var(--text);
-  background: var(--surface);
+  background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 40%), var(--surface);
   border: 1px solid var(--border);
   border-left: 0.4rem solid var(--task-color);
   border-radius: 0.5rem;
   cursor: pointer;
+  box-shadow: var(--shadow-card);
 }
 
 .task-row:hover .task-item {
@@ -158,6 +173,8 @@ summary {
 .task-row.completed .task-title {
   color: var(--text-muted);
   text-decoration: line-through;
+  text-decoration-color: var(--success);
+  text-decoration-thickness: 2px;
 }
 
 .task-color {

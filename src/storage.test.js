@@ -32,14 +32,14 @@ describe('loadTasks', () => {
     expect(loadTasks(tasks, fakeStore('[]'))).toEqual([])
   })
 
-  it('returns an empty list when reading throws', () => {
+  it('returns the fallback when reading throws', () => {
     const blocked = {
       getItem: () => {
         throw new Error('blocked')
       },
     }
 
-    expect(loadTasks(tasks, blocked)).toEqual([])
+    expect(loadTasks(tasks, blocked)).toEqual(tasks)
   })
 })
 

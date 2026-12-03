@@ -25,12 +25,18 @@ function describeDayOffset(days, { past, today, future })
   return days === 1 ? `${future} tomorrow` : `${future} in ${days} days`
 }
 
-export function getDueStatus(task) 
+/**
+ * Returns a string representing the due status of a task based on its due date.
+ * @param {*} task The task object containing the dueDate property.
+ * @param {Date|string} [today] The current date. Defaults to now.
+ * @returns A string indicating whether the task is overdue, due today, or due in a certain number of days.
+ */
+export function getDueStatus(task, today = new Date()) 
 {
   if (!task.dueDate) 
     return ''
 
-  const days = getDaysDifference(new Date(), task.dueDate)
+  const days = getDaysDifference(today, task.dueDate)
 
   return describeDayOffset(days, 
   {
@@ -40,28 +46,46 @@ export function getDueStatus(task)
   });
 }
 
-export function isOverdue(task) 
+/**
+ * Checks if an open task's due date is before the given day.
+ * @param {*} task The task to check.
+ * @param {Date|string} [today] The current date. Defaults to now.
+ * @returns True if the task is overdue.
+ */
+export function isOverdue(task, today = new Date()) 
 {
   if (task.completed || !task.dueDate) 
     return false
 
-  return getDaysDifference(new Date(), task.dueDate) < 0
+  return getDaysDifference(today, task.dueDate) < 0
 }
 
-export function isDueToday(task) 
+/**
+ * Checks if an open task's due date is the given day.
+ * @param {*} task The task to check.
+ * @param {Date|string} [today] The current date. Defaults to now.
+ * @returns True if the task is due today.
+ */
+export function isDueToday(task, today = new Date()) 
 {
   if (task.completed || !task.dueDate) 
     return false
 
-  return getDaysDifference(new Date(), task.dueDate) === 0
+  return getDaysDifference(today, task.dueDate) === 0
 }
 
-export function getStartStatus(task) 
+/**
+ * Returns a string representing the start status of a task based on its start date.
+ * @param {*} task The task object containing the startDate property.
+ * @param {Date|string} [today] The current date. Defaults to now.
+ * @returns A string indicating whether the task has started, will start today, or will start in a certain number of days.
+ */
+export function getStartStatus(task, today = new Date()) 
 {
   if (!task.startDate) 
     return 'No start date'
 
-  const days = getDaysDifference(new Date(), task.startDate)
+  const days = getDaysDifference(today, task.startDate)
 
   return describeDayOffset(days, 
   { 

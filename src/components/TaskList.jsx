@@ -42,11 +42,11 @@ function TaskList({ tasks, onOpen, onComplete, onDelete })
         onChange={(event) => setQuery(event.target.value)}
       />
       {matches.length === 0 && <p className="empty-state">No tasks match your search.</p>}
-      <TaskGroup title="Overdue" tasks={groups.overdue} {...actions} />
-      <TaskGroup title="Due today" tasks={groups.dueToday} {...actions} />
-      <TaskGroup title="Pending" tasks={groups.pending} {...actions} />
-      <TaskGroup title="Upcoming" tasks={groups.upcoming} {...actions} showStartDate />
-      <TaskGroup title="Completed" tasks={groups.completed} {...actions} collapsible />
+      <TaskGroup title="Overdue" tasks={groups.overdue} today={today} {...actions} />
+      <TaskGroup title="Due today" tasks={groups.dueToday} today={today} {...actions} />
+      <TaskGroup title="Pending" tasks={groups.pending} today={today} {...actions} />
+      <TaskGroup title="Upcoming" tasks={groups.upcoming} today={today} {...actions} showStartDate />
+      <TaskGroup title="Completed" tasks={groups.completed} today={today} {...actions} collapsible />
     </>
   )
 }

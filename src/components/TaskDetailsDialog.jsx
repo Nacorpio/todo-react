@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { confirmDelete } from '../tasks.js'
+import { useToday } from '../useToday.js'
 import { getTaskDuration, getDueStatus } from '../utils/taskDates'
 
 /**
@@ -9,6 +10,7 @@ import { getTaskDuration, getDueStatus } from '../utils/taskDates'
  */
 function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
   const dialogRef = useRef(null)
+  const today = useToday()
 
   useEffect(() => 
   {
@@ -73,7 +75,7 @@ function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
             {task.dueDate && !task.completed && (
               <>
                 <dt>Time left</dt>
-                <dd>{getDueStatus(task)}</dd>
+                <dd>{getDueStatus(task, today)}</dd>
               </>
             )}
           </dl>

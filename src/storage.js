@@ -49,6 +49,7 @@ function backUp(saved, store) {
  * @param {*} fallback The tasks to return when nothing has been saved yet.
  * @param {*} store The storage to read from. localStorage unless a test passes another.
  * @returns The saved tasks that can be read. Unreadable data is backed up first.
+ * The fallback is returned when nothing is saved or the storage cannot be read.
  */
 export function loadTasks(fallback = [], store) {
   let target
@@ -58,7 +59,7 @@ export function loadTasks(fallback = [], store) {
     target = store ?? localStorage
     saved = target.getItem(STORAGE_KEY)
   } catch {
-    return []
+    return fallback
   }
 
   if (saved === null) return fallback
