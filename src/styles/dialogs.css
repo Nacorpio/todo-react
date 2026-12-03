@@ -1,0 +1,81 @@
+/* Dialog frame, shared by both dialogs. */
+dialog {
+  width: min(24rem, calc(100% - 2rem));
+  color: var(--text);
+  background: var(--bg-top);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+dialog::backdrop {
+  background: rgb(5 7 20 / 70%);
+}
+
+/* Create task form. */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.task-form h2 {
+  margin: 0;
+}
+
+.task-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.task-form input,
+.task-form textarea {
+  font: inherit;
+}
+
+.task-form input[type='color'] {
+  width: 4rem;
+  height: 2.5rem;
+}
+
+.error {
+  margin: 0;
+  color: var(--error);
+}
+
+/* Task details. */
+.details-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.details-description {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+dt {
+  margin-left: 1rem;
+  padding-bottom: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0;
+  font-size: 0.875rem;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}

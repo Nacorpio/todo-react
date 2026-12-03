@@ -1,0 +1,67 @@
+/* Task groups and task items. */
+summary {
+  margin: 1.5rem 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.empty {
+  color: var(--text-muted);
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 1rem;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.task-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+}
+
+.task-color {
+  flex: 0 0 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.task-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-date {
+  margin: 0;
+  padding-bottom: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Must come after .task-date so its color wins. */
+.due-date {
+  color: var(--error);
+  font-weight: bold;
+}

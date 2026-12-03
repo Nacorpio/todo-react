@@ -1,0 +1,13 @@
+/* Colors in one place, so the theme is easy to change. */
+:root {
+  color-scheme: dark;
+  --bg-top: #2b2d5c;
+  --bg-bottom: #12162e;
+  --surface: #262a4f;
+  --surface-hover: #30355f;
+  --border: #4a5085;
+  --border-hover: #5c63a0;
+  --text: #eef0ff;
+  --text-muted: #b6bbe0;
+  --error: #ff9a9a;
+}
