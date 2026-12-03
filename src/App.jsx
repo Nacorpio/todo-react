@@ -24,6 +24,7 @@ function App() {
   // Sample tasks are only placeholders, so nothing is saved until the user changes something.
   const [isDirty, setIsDirty] = useState(false)
   const openTask = tasks.find((task) => task.id === openId) ?? null
+  const completedCount = tasks.filter((task) => task.completed).length
 
   // Save after every change to the tasks.
   useEffect(() => {
@@ -66,7 +67,12 @@ function App() {
           <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
           To-Do List
         </h1>
-        {tasks.length > 0 && <p className="progress">{describeProgress(tasks)}</p>}
+        {tasks.length > 0 && (
+          <div className="progress">
+            <p>{describeProgress(tasks)}</p>
+            <progress value={completedCount} max={tasks.length} aria-label="Completed tasks" />
+          </div>
+        )}
       </header>
       <div className="card content">
         <TaskList

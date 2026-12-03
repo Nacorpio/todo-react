@@ -60,8 +60,41 @@ header h1 {
 }
 
 .progress {
-  margin: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
   color: var(--text-muted);
+}
+
+.progress p {
+  margin: 0;
+}
+
+/* The native bar is restyled, once for Chrome and Safari and once for Firefox. */
+.progress progress {
+  appearance: none;
+  width: 7rem;
+  height: 0.4rem;
+  overflow: hidden;
+  background: var(--bg-bottom);
+  border: 0;
+  border-radius: 999px;
+}
+
+.progress progress::-webkit-progress-bar {
+  background: var(--bg-bottom);
+}
+
+.progress progress::-webkit-progress-value {
+  background: var(--success);
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.progress progress::-moz-progress-bar {
+  background: var(--success);
+  border-radius: 999px;
 }
 
 /* Footer, styled like the task cards. */
