@@ -1,7 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { getDueStatus, getStartStatus } from './utils/taskDates.js'
 import { buildTask, completeTask, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
 
 const today = '2026-12-03'
+
+// Just after local midnight, when the UTC date can still be yesterday.
+function freezeJustAfterMidnight() {
+  beforeEach(() => vi.useFakeTimers({ now: new Date(2026, 11, 3, 0, 30) }))
+  afterEach(() => vi.useRealTimers())
+}
 
 function task(dueDate, completed = false) {
   return { id: `${dueDate}-${completed}`, dueDate, completed }
@@ -111,6 +118,8 @@ describe('validateTask start date', () => {
 })
 
 describe('buildTask', () => {
+  freezeJustAfterMidnight()
+
   it('trims text and starts as not completed', () => {
     const built = buildTask({ ...input, title: '  Buy milk  ', description: ' two litres ' }, 'id-1')
 
@@ -118,6 +127,7 @@ describe('buildTask', () => {
       id: 'id-1',
       title: 'Buy milk',
       description: 'two litres',
+      createdDate: '2026-12-03',
       startDate: '',
       dueDate: '',
       color: '#3d7be8',
@@ -132,10 +142,12 @@ const twoTasks = [
 ]
 
 describe('completeTask', () => {
+  freezeJustAfterMidnight()
+
   it('completes only the task with the id', () => {
     expect(completeTask(twoTasks, 'b')).toEqual([
       { id: 'a', completed: false },
-      { id: 'b', completed: true },
+      { id: 'b', completed: true, completedDate: '2026-12-03' },
     ])
   })
 
@@ -150,5 +162,24 @@ describe('removeTask', () => {
   it('removes only the task with the id', () => {
     expect(removeTask(twoTasks, 'a')).toEqual([{ id: 'b', completed: false }])
     expect(twoTasks).toHaveLength(2)
+  })
+})
+
+describe('date status texts', () => {
+  beforeEach(() => vi.useFakeTimers({ now: new Date(2026, 11, 3, 0, 30) }))
+  afterEach(() => vi.useRealTimers())
+
+  it.each([
+    ['2026-12-01', 'Overdue by 2 days'],
+    ['2026-12-02', 'Overdue by 1 day'],
+    ['2026-12-03', 'Due today'],
+    ['2026-12-04', 'Due tomorrow'],
+    ['2026-12-06', 'Due in 3 days'],
+  ])('describes the due date %s', (dueDate, text) => {
+    expect(getDueStatus({ dueDate })).toBe(text)
+  })
+
+  it('says how long ago a task started', () => {
+    expect(getStartStatus({ startDate: '2026-12-01' })).toBe('Started 2 days ago')
   })
 })

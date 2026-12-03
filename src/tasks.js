@@ -36,13 +36,14 @@ export function validateTask(input, today) {
  * Creates a task object from validated values.
  * @param {*} input The entered values: title, description, dueDate and color.
  * @param {*} id The unique id of the new task.
- * @returns The new task, not completed.
+ * @returns The new task, not completed, with a created date.
  */
 export function buildTask(input, id) {
   return {
     id,
     title: input.title.trim(),
     description: input.description.trim(),
+    createdDate: toDateString(new Date()),
     startDate: input.startDate,
     dueDate: input.dueDate,
     color: input.color,
@@ -159,16 +160,26 @@ export function groupTasks(tasks, today)
  * Returns a new array where the task with the id is completed.
  * @param {*} tasks The current array of tasks.
  * @param {*} id The id of the task to complete.
+ * @returns The new array of tasks with the specified task marked as complete.
  */
-export function completeTask(tasks, id) {
-  return tasks.map((task) => (task.id === id ? { ...task, completed: true } : task));
+export function completeTask(tasks, id) 
+{
+  return tasks.map((task) => (task.id === id ? 
+    {
+      ...task, 
+      completedDate: toDateString(new Date()), 
+      completed: true 
+    } 
+    : task));
 }
 
 /**
  * Returns a new array without the task with the id.
  * @param {*} tasks The current array of tasks.
  * @param {*} id The id of the task to remove.
+ * @returns The new array of tasks without the specified task.
  */
-export function removeTask(tasks, id) {
+export function removeTask(tasks, id) 
+{
   return tasks.filter((task) => task.id !== id);
 }

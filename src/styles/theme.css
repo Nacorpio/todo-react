@@ -6,8 +6,9 @@
   --surface: #262a4f;
   --surface-hover: #30355f;
   --border: #4a5085;
-  --border-hover: #5c63a0;
+  --border-hover: #6870b1;
   --text: #eef0ff;
   --text-muted: #b6bbe0;
+  --success: #9aff9a;
   --error: #ff9a9a;
 }

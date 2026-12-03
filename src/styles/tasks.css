@@ -47,6 +47,7 @@ summary {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+  margin-left: 0.5rem; 
 }
 
 .task-date {
@@ -58,6 +59,17 @@ summary {
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+}
+
+.task-completed {
+  margin: 0;
+  padding-bottom: 0.15rem;
+  font-size: 0.875rem;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--success);
 }
 
 /* Must come after .task-date so its color wins. */

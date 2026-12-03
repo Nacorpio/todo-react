@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { getTaskDuration, getDueStatus } from '../utils/taskDates'
 
 /**
  * Shows the details of one task, with actions to complete or delete it.
@@ -8,12 +9,14 @@ import { useEffect, useRef } from 'react'
 function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
   const dialogRef = useRef(null)
 
-  useEffect(() => {
+  useEffect(() => 
+  {
     const dialog = dialogRef.current
 
     if (task && !dialog.open) dialog.showModal()
     if (!task && dialog.open) dialog.close()
-  }, [task])
+  }, 
+  [task])
 
   function handleComplete() {
     onComplete(task.id)
@@ -37,12 +40,37 @@ function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
           </h2>
           <p className="details-description">{task.description || 'No description.'}</p>
           <dl>
+            <dt>Created date</dt>
+            <dd>{task.createdDate || 'None'}</dd>
+
             <dt>Start date</dt>
             <dd>{task.startDate || 'None'}</dd>
+
             <dt>Due date</dt>
             <dd>{task.dueDate || 'None'}</dd>
+
+            {task.completedDate && (
+              <>
+                <dt>Completed date</dt>
+                <dd>{task.completedDate}</dd>
+              </>
+            )}
+
             <dt>Status</dt>
             <dd>{task.completed ? 'Completed' : 'Not completed'}</dd>
+
+            {task.startDate && task.dueDate && (
+              <>
+                <dt>Duration</dt>
+                <dd>{getTaskDuration(task)}</dd>
+              </>
+            )}
+            {task.dueDate && !task.completed && (
+              <>
+                <dt>Time left</dt>
+                <dd>{getDueStatus(task)}</dd>
+              </>
+            )}
           </dl>
 
           <div className="actions">
