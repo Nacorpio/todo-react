@@ -249,19 +249,26 @@
   padding: 0.2rem 0.6rem;
   /* See-through white, so the pill stays lighter than the card, hovered or not. */
   background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 14%);
   border-radius: 999px;
+  /* A light top edge and a small shadow below give the pill depth. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 15%),
+    0 1px 3px rgb(5 7 20 / 50%);
 }
 
 /* Must come after .task-date so their colors win. */
 .due-date {
   color: var(--error);
   background: rgb(255 90 110 / 20%);
+  border-color: rgb(255 90 110 / 45%);
   font-weight: bold;
 }
 
 .today-date {
   color: var(--warning);
   background: rgb(255 190 60 / 18%);
+  border-color: rgb(255 190 60 / 45%);
   font-weight: bold;
 }
 
