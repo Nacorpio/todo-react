@@ -48,11 +48,29 @@ button:active {
   background: var(--danger-hover);
 }
 
-/* Stays at the bottom of the screen while a long list scrolls behind it. */
-.create-bar {
+/* The search box and the create button. The row stays at the top of the screen
+   while a long list scrolls behind it. */
+.toolbar {
   position: sticky;
-  bottom: 0;
-  padding: 1rem 0;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+  margin-top: -0.5rem;
+  padding: 0.5rem 0;
+  /* The same fixed gradient as the page, so the row has no visible edge. */
+  background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom)) fixed;
+}
+
+.toolbar .primary,
+.empty-state .primary {
+  width: auto;
+  padding-inline: 1rem;
+  white-space: nowrap;
+}
+
+.empty-state .primary {
+  margin-top: 1.25rem;
 }
 
 .actions {

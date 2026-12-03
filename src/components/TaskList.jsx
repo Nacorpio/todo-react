@@ -25,22 +25,30 @@ function emptyMessage(showCompleted, query) {
  * @param {Array} props.tasks The array of task objects to display in the list.
  * @param {string} props.view The selected tab: 'active' or 'completed'.
  * @param {function} props.onViewChange The callback function to call when a tab is pressed.
+ * @param {function} props.onCreate The callback function to call when the create button is pressed.
  * @param {function} props.onOpen The callback function to call when a task is opened.
  * @param {function} props.onComplete The callback function to call when a task is completed from the list.
  * @param {function} props.onReopen The callback function to call when a completed task is reopened.
  * @param {function} props.onDelete The callback function to call when a task is deleted from the list.
  * @returns The task list element containing grouped tasks.
  */
-function TaskList({ tasks, view, onViewChange, onOpen, onComplete, onReopen, onDelete }) 
+function TaskList({ tasks, view, onViewChange, onCreate, onOpen, onComplete, onReopen, onDelete }) 
 {
   const today = useToday()
   const [query, setQuery] = useState('')
+
+  const createButton = (
+    <button type="button" className="primary" onClick={onCreate}>
+      Create new Task
+    </button>
+  )
 
   if (tasks.length === 0) {
     return (
       <div className="empty-state">
         <h2>No tasks yet</h2>
         <p>Create your first task, and it will show up here.</p>
+        {createButton}
       </div>
     )
   }
@@ -55,14 +63,17 @@ function TaskList({ tasks, view, onViewChange, onOpen, onComplete, onReopen, onD
 
   return (
     <>
-      <input
-        type="search"
-        className="search"
-        aria-label="Search tasks by title"
-        placeholder="Search by title"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-      />
+      <div className="toolbar">
+        <input
+          type="search"
+          className="search"
+          aria-label="Search tasks by title"
+          placeholder="Search by title"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        {createButton}
+      </div>
       <section className="task-panel">
         <TaskTabs
           selected={view}

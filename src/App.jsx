@@ -8,7 +8,7 @@ import { completeTask, describeProgress, removeTask, reopenTask } from './tasks.
 
 /**
  * Functional component representing the main application. 
- * It manages the state of tasks and the task creation dialog, and renders the task list and the create task button.
+ * It manages the state of tasks and the task creation dialog, and renders the task list and the dialogs.
  * @returns 
  */
 function App() {
@@ -70,16 +70,12 @@ function App() {
         tasks={tasks}
         view={view}
         onViewChange={setView}
+        onCreate={() => setIsCreating(true)}
         onOpen={setOpenId}
         onComplete={handleComplete}
         onReopen={handleReopen}
         onDelete={handleDelete}
       />
-      <div className="create-bar">
-        <button type="button" className="primary" onClick={() => setIsCreating(true)}>
-          Create new Task
-        </button>
-      </div>
       <footer className="footer">
         <span className="built-with">
           <svg
