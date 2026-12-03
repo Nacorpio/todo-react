@@ -15,7 +15,7 @@ function TaskItem({ task, onOpen, showStartDate }) {
         <span className="task-color" style={{ backgroundColor: task.color }} />
         <span className="task-title">{task.title}</span>
         {showStartDate && <span className="task-date">Starts {task.startDate}</span>}
-        {task.dueDate && <span className="task-date">Due {task.dueDate}</span>}
+        {task.dueDate && <span className="task-date">Due <span className="error">{task.dueDate}</span></span>}
       </button>
     </li>
   )

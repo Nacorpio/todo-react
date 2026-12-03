@@ -1,3 +1,16 @@
+/* Colors in one place, so the theme is easy to change. */
+:root {
+  color-scheme: dark;
+  --bg-top: #2b2d5c;
+  --bg-bottom: #12162e;
+  --surface: #262a4f;
+  --surface-hover: #30355f;
+  --border: #4a5085;
+  --text: #eef0ff;
+  --text-muted: #b6bbe0;
+  --error: #ff9a9a;
+}
+
 *,
 *::before,
 *::after {
@@ -5,8 +18,11 @@
 }
 
 body {
+  min-height: 100vh;
   margin: 0;
   font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom)) fixed;
 }
 
 main {
@@ -30,10 +46,20 @@ main {
   padding: 0.75rem;
   font: inherit;
   text-align: left;
-  background: #fff;
-  border: 1px solid #ccc;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
   cursor: pointer;
+}
+
+.task-item:hover {
+  background: var(--surface-hover);
+}
+
+.task-date,
+dt {
+  color: var(--text-muted);
 }
 
 .task-color {
@@ -49,7 +75,7 @@ main {
 }
 
 .empty {
-  color: #666;
+  color: var(--text-muted);
 }
 
 summary {
@@ -63,6 +89,23 @@ button {
   cursor: pointer;
 }
 
+.primary,
+.actions button {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.primary:hover,
+.actions button:hover {
+  background: var(--surface-hover);
+}
+
+.actions button {
+  padding: 0.4rem 0.8rem;
+}
+
 .primary {
   width: 100%;
   margin-top: 1rem;
@@ -71,8 +114,14 @@ button {
 
 dialog {
   width: min(24rem, calc(100% - 2rem));
-  border: 1px solid #ccc;
+  color: var(--text);
+  background: var(--bg-top);
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
+}
+
+dialog::backdrop {
+  background: rgb(5 7 20 / 70%);
 }
 
 .task-form {
@@ -103,7 +152,7 @@ dialog {
 
 .error {
   margin: 0;
-  color: #b00020;
+  color: var(--error);
 }
 
 .actions {
