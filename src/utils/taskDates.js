@@ -67,10 +67,7 @@ export function getTaskDuration(task)
 {
   if (!task.startDate || !task.dueDate) return 'N/A'
 
-  const start = new Date(task.startDate)
-  const due = new Date(task.dueDate)
-
-  const diffDays = getDaysDifference(start, due)
+  const diffDays = getDaysDifference(task.startDate, task.dueDate)
 
   return `${diffDays} day${diffDays !== 1 ? 's' : ''}`
 }

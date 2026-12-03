@@ -6,6 +6,12 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 export const DEFAULT_COLOR = '#3d7be8'
 
 /**
+ * The longest title and description that can be typed.
+ */
+export const TITLE_MAX_LENGTH = 100
+export const DESCRIPTION_MAX_LENGTH = 500
+
+/**
  * Checks the values entered for a new task.
  * @param {*} input The entered values: title, description, dueDate and color.
  * @param {*} today The current date in "YYYY-MM-DD" format.

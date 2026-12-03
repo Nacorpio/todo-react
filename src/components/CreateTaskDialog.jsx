@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { DEFAULT_COLOR, buildTask, toDateString, validateTask } from '../tasks.js'
+import {
+  DEFAULT_COLOR,
+  DESCRIPTION_MAX_LENGTH,
+  TITLE_MAX_LENGTH,
+  buildTask,
+  toDateString,
+  validateTask,
+} from '../tasks.js'
+import { useToday } from '../useToday.js'
 
 // Represents an empty input state for the task creation form.
 const emptyInput = { title: '', description: '', startDate: '', dueDate: '', color: DEFAULT_COLOR }
@@ -18,6 +26,10 @@ function CreateTaskDialog({ open, onCreate, onClose }) {
   // State for the input values and validation errors.
   const [input, setInput] = useState(emptyInput)
   const [errors, setErrors] = useState({})
+
+  // The earliest dates the date pickers offer.
+  const today = useToday()
+  const earliestDueDate = input.startDate > today ? input.startDate : today
 
   // Effect to open or close the dialog based on the `open` prop.
   useEffect(() => 
@@ -92,24 +104,47 @@ function CreateTaskDialog({ open, onCreate, onClose }) {
 
         <label>
           Title
-          <input name="title" value={input.title} onChange={handleChange} />
+          <input
+            name="title"
+            maxLength={TITLE_MAX_LENGTH}
+            value={input.title}
+            onChange={handleChange}
+          />
         </label>
         {errors.title && <p className="error" role="alert">{errors.title}</p>}
 
         <label>
           Description
-          <textarea name="description" rows="3" value={input.description} onChange={handleChange} />
+          <textarea
+            name="description"
+            rows="3"
+            maxLength={DESCRIPTION_MAX_LENGTH}
+            value={input.description}
+            onChange={handleChange}
+          />
         </label>
 
         <label>
           Start date
-          <input type="date" name="startDate" value={input.startDate} onChange={handleChange} />
+          <input
+            type="date"
+            name="startDate"
+            min={today}
+            value={input.startDate}
+            onChange={handleChange}
+          />
         </label>
         {errors.startDate && <p className="error" role="alert">{errors.startDate}</p>}
 
         <label>
           Due date
-          <input type="date" name="dueDate" value={input.dueDate} onChange={handleChange} />
+          <input
+            type="date"
+            name="dueDate"
+            min={earliestDueDate}
+            value={input.dueDate}
+            onChange={handleChange}
+          />
         </label>
         {errors.dueDate && <p className="error" role="alert">{errors.dueDate}</p>}
 

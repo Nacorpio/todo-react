@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { groupTasks, toDateString } from '../tasks.js'
+import { groupTasks } from '../tasks.js'
+import { useToday } from '../useToday.js'
 import TaskGroup from './TaskGroup.jsx'
 
 /**
@@ -12,7 +12,7 @@ import TaskGroup from './TaskGroup.jsx'
  */
 function TaskList({ tasks, onOpen }) 
 {
-  const [today] = useState(() => toDateString(new Date()))
+  const today = useToday()
   const groups = groupTasks(tasks, today)
 
   return (

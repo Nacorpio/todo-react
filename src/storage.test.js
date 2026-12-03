@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { STORAGE_KEY, loadTasks, saveTasks } from './storage.js'
+import { BACKUP_KEY, STORAGE_KEY, loadTasks, saveTasks } from './storage.js'
 
 function fakeStore(initial) {
   const values = new Map(initial === undefined ? [] : [[STORAGE_KEY, initial]])
@@ -40,6 +40,22 @@ describe('loadTasks', () => {
     }
 
     expect(loadTasks(tasks, blocked)).toEqual([])
+  })
+})
+
+describe('unreadable saved data', () => {
+  it.each(['not json', '{}', JSON.stringify([null, ...tasks])])('backs up %j', (saved) => {
+    const store = fakeStore(saved)
+    saveTasks(loadTasks([], store), store)
+
+    expect(store.getItem(BACKUP_KEY)).toBe(saved)
+  })
+
+  it('makes no backup when everything can be read', () => {
+    const store = fakeStore(JSON.stringify(tasks))
+    loadTasks([], store)
+
+    expect(store.getItem(BACKUP_KEY)).toBeNull()
   })
 })
 
