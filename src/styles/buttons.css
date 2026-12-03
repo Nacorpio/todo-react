@@ -55,10 +55,6 @@ button:active {
   padding: 1rem 0;
 }
 
-.create-bar .primary {
-  box-shadow: 0 0.25rem 1.5rem rgb(5 7 20 / 80%);
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -68,4 +64,30 @@ button:active {
 
 .actions button {
   padding: 0.4rem 0.8rem;
+}
+
+/* Depth: a light top edge and a shadow below. Keep these rules in this order,
+   so that pressed wins over hover. */
+.primary,
+.actions button,
+.task-action {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    var(--shadow-card);
+}
+
+.primary:hover,
+.actions button:hover,
+.task-action:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    var(--shadow-raised);
+}
+
+.primary:active,
+.actions button:active,
+.task-action:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: inset 0 2px 5px rgb(5 7 20 / 55%);
 }
