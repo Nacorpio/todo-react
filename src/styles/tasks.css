@@ -106,8 +106,9 @@ summary {
     transform: translateX(-100%);
   }
 
+  /* Keyboard focus only. A closing dialog returns focus to the card, even after a mouse click. */
   .task-row:hover .task-actions,
-  .task-row:focus-within .task-actions {
+  .task-row:has(:focus-visible) .task-actions {
     opacity: 1;
     transform: none;
   }
