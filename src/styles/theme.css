@@ -9,6 +9,9 @@
   --surface: #262a4f;
   --surface-hover: #30355f;
   
+  /* See-through dark, so the panel sits a shade below the page. */
+  --panel: rgb(8 10 30 / 35%);
+
   --border: #4a5085;
   --border-hover: #6870b1;
   

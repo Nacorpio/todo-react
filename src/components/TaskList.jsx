@@ -63,25 +63,27 @@ function TaskList({ tasks, view, onViewChange, onOpen, onComplete, onReopen, onD
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
-      <TaskTabs
-        selected={view}
-        onSelect={onViewChange}
-        tabs={[
-          { id: 'active', label: 'Active', count: activeCount },
-          { id: 'completed', label: 'Completed', count: completedCount },
-        ]}
-      />
-      {isEmpty && <p className="empty-state">{emptyMessage(showCompleted, query)}</p>}
-      {showCompleted ? (
-        <TaskGroup tasks={groups.completed} {...shared} />
-      ) : (
-        <>
-          <TaskGroup title="Overdue" tasks={groups.overdue} {...shared} />
-          <TaskGroup title="Due today" tasks={groups.dueToday} {...shared} />
-          <TaskGroup title="Pending" tasks={groups.pending} {...shared} />
-          <TaskGroup title="Upcoming" tasks={groups.upcoming} {...shared} showStartDate />
-        </>
-      )}
+      <section className="task-panel">
+        <TaskTabs
+          selected={view}
+          onSelect={onViewChange}
+          tabs={[
+            { id: 'active', label: 'Active', count: activeCount },
+            { id: 'completed', label: 'Completed', count: completedCount },
+          ]}
+        />
+        {isEmpty && <p className="empty-state">{emptyMessage(showCompleted, query)}</p>}
+        {showCompleted ? (
+          <TaskGroup tasks={groups.completed} {...shared} />
+        ) : (
+          <>
+            <TaskGroup title="Overdue" tasks={groups.overdue} {...shared} />
+            <TaskGroup title="Due today" tasks={groups.dueToday} {...shared} />
+            <TaskGroup title="Pending" tasks={groups.pending} {...shared} />
+            <TaskGroup title="Upcoming" tasks={groups.upcoming} {...shared} showStartDate />
+          </>
+        )}
+      </section>
     </>
   )
 }
