@@ -94,7 +94,7 @@ function App() {
             <ellipse rx="11" ry="4.2" transform="rotate(60)" />
             <ellipse rx="11" ry="4.2" transform="rotate(120)" />
           </svg>
-          Built in React by Gustav Jeppsson
+          Built with React
         </span>
         {/* The icon has no text, so the label names the link. */}
         <a
