@@ -12,16 +12,42 @@ summary {
   padding: 0;
 }
 
-.empty {
+.empty-state {
+  padding: 3rem 1rem;
+  text-align: center;
   color: var(--text-muted);
+}
+
+.empty-state h2 {
+  color: var(--text);
+}
+
+/* Checkbox beside the button that opens the task. */
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.task-check {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.task-check:disabled {
+  cursor: default;
 }
 
 .task-item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  width: 100%;
-  margin-bottom: 0.5rem;
+  flex: 1;
+  min-width: 0;
   padding: 1rem;
   font: inherit;
   text-align: left;

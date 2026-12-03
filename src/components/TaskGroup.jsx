@@ -5,28 +5,30 @@ import TaskItem from './TaskItem.jsx'
  * @param {*} props The properties for the TaskGroup component.
  * @param {string} props.title The title of the task group.
  * @param {Array} props.tasks The array of tasks to display in the group.
- * @param {string} props.emptyMessage The message to display when there are no tasks in the group.
  * @param {function} props.onOpen The callback function to call when a task is opened.
+ * @param {function} props.onComplete The callback function to call when a task is checked off.
  * @param {boolean} [props.showStartDate=false] Whether to show the start date for tasks in the group.
  * @param {boolean} [props.collapsible=false] Whether the task group is collapsible or not.
  * @returns 
  */
-function TaskGroup({ title, tasks, emptyMessage, onOpen, showStartDate = false, collapsible = false }) 
+function TaskGroup({ title, tasks, onOpen, onComplete, showStartDate = false, collapsible = false }) 
 {
-  /*
-    * If there are no tasks in the group, display the empty message.
-    * Otherwise, display the list of tasks using the TaskItem component.
-  */
-  const content =
-    tasks.length === 0 ? (
-      <p className="empty">{emptyMessage}</p>
-    ) : (
-      <ul className="task-list">
-        {tasks.map((task) => (
-          <TaskItem key={task.id} task={task} onOpen={onOpen} showStartDate={showStartDate} />
-        ))}
-      </ul>
-    )
+  // Empty groups are not shown.
+  if (tasks.length === 0) return null
+
+  const content = (
+    <ul className="task-list">
+      {tasks.map((task) => (
+        <TaskItem
+          key={task.id}
+          task={task}
+          onOpen={onOpen}
+          onComplete={onComplete}
+          showStartDate={showStartDate}
+        />
+      ))}
+    </ul>
+  )
 
   /*
     * If the task group is collapsible, render it as a <details> element 
@@ -45,7 +47,7 @@ function TaskGroup({ title, tasks, emptyMessage, onOpen, showStartDate = false, 
 
   /*
     * If the task group is not collapsible, render it as a <section> element
-    * with a <h2> title and the list of tasks or empty message.
+    * with a <h2> title and the list of tasks.
   */
  
   return (

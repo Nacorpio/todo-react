@@ -45,10 +45,12 @@ function App() {
   return (
     <main>
       <h1>To-Do List</h1>
-      <TaskList tasks={tasks} onOpen={setOpenId} />
-      <button type="button" className="primary" onClick={() => setIsCreating(true)}>
-        Create new Task
-      </button>
+      <TaskList tasks={tasks} onOpen={setOpenId} onComplete={handleComplete} />
+      <div className="create-bar">
+        <button type="button" className="primary" onClick={() => setIsCreating(true)}>
+          Create new Task
+        </button>
+      </div>
       <CreateTaskDialog
         open={isCreating}
         onCreate={handleCreate}

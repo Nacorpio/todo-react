@@ -8,47 +8,32 @@ import TaskGroup from './TaskGroup.jsx'
  * @param {*} props The properties for the TaskList component.
  * @param {Array} props.tasks The array of task objects to display in the list.
  * @param {function} props.onOpen The callback function to call when a task is opened.
+ * @param {function} props.onComplete The callback function to call when a task is checked off.
  * @returns The task list element containing grouped tasks.
  */
-function TaskList({ tasks, onOpen }) 
+function TaskList({ tasks, onOpen, onComplete }) 
 {
   const today = useToday()
+
+  if (tasks.length === 0) {
+    return (
+      <div className="empty-state">
+        <h2>No tasks yet</h2>
+        <p>Create your first task, and it will show up here.</p>
+      </div>
+    )
+  }
+
   const groups = groupTasks(tasks, today)
+  const actions = { onOpen, onComplete }
 
   return (
     <>
-      <TaskGroup
-        title="Overdue"
-        tasks={groups.overdue}
-        emptyMessage="Nothing is overdue."
-        onOpen={onOpen}
-      />
-      <TaskGroup
-        title="Due today"
-        tasks={groups.dueToday}
-        emptyMessage="Nothing is due today."
-        onOpen={onOpen}
-      />
-      <TaskGroup
-        title="Pending"
-        tasks={groups.pending}
-        emptyMessage="No pending tasks."
-        onOpen={onOpen}
-      />
-      <TaskGroup
-        title="Upcoming"
-        tasks={groups.upcoming}
-        emptyMessage="No upcoming tasks."
-        onOpen={onOpen}
-        showStartDate
-      />
-      <TaskGroup
-        title="Completed"
-        tasks={groups.completed}
-        emptyMessage="No completed tasks yet."
-        onOpen={onOpen}
-        collapsible
-      />
+      <TaskGroup title="Overdue" tasks={groups.overdue} {...actions} />
+      <TaskGroup title="Due today" tasks={groups.dueToday} {...actions} />
+      <TaskGroup title="Pending" tasks={groups.pending} {...actions} />
+      <TaskGroup title="Upcoming" tasks={groups.upcoming} {...actions} showStartDate />
+      <TaskGroup title="Completed" tasks={groups.completed} {...actions} collapsible />
     </>
   )
 }
