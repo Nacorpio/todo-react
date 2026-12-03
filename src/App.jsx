@@ -60,7 +60,11 @@ function App() {
 
   return (
     <main>
-      <h1>To-Do List</h1>
+      <h1>
+        {/* Decorative, so the alt text is empty. The same file is the tab icon. */}
+        <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
+        To-Do List
+      </h1>
       {tasks.length > 0 && <p className="progress">{describeProgress(tasks)}</p>}
       <TaskList
         tasks={tasks}
