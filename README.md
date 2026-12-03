@@ -12,6 +12,9 @@ A to-do list for people who want to keep track of a set of tasks, and see at a g
 - Input validation: a title is required, dates cannot be in the past, and the due date cannot be before the start date
 - Tasks grouped as Overdue, Due today, Pending, Upcoming and Completed
 - Open a task to see its details, mark it as complete or delete it
+- Complete a task with its checkbox directly in the list
+- Search tasks by title
+- Overdue and pending tasks sorted by due date
 - Relative dates such as "Due tomorrow", plus duration and time left
 - Tasks are still there after a page reload
 
