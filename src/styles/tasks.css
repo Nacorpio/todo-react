@@ -52,24 +52,19 @@ summary {
   color: var(--text);
 }
 
-/* A task row: the button that opens the task, plus its actions. */
+/* A task row: the task card, with its actions beside it. */
 .task-row {
+  position: relative;
+  /* Keeps the card's z-index inside the row, so the create bar stays on top. */
+  isolation: isolate;
   display: flex;
   align-items: center;
   margin-bottom: 0.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 0.4rem solid var(--task-color);
-  border-radius: 0.5rem;
-}
-
-.task-row:hover {
-  background: var(--surface-hover);
-  border-color: var(--border-hover);
-  border-left-color: var(--task-color);
 }
 
 .task-item {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -79,33 +74,49 @@ summary {
   font: inherit;
   text-align: left;
   color: var(--text);
-  background: none;
-  border: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 0.4rem solid var(--task-color);
+  border-radius: 0.5rem;
   cursor: pointer;
 }
 
-/* The actions take no room until they are shown, so they can slide in. */
+.task-row:hover .task-item {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+  border-left-color: var(--task-color);
+}
+
+/* Without hover, as on touch screens, the actions are always visible. */
 .task-actions {
   display: flex;
+  align-items: center;
   gap: 0.4rem;
-  max-width: 0;
-  overflow: hidden;
-  opacity: 0;
+  padding-left: 0.5rem;
 }
 
-.task-row:hover .task-actions,
-.task-row:focus-within .task-actions {
-  max-width: 7rem;
-  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
-  opacity: 1;
-}
-
-/* Touch screens have no hover, so the actions are always shown there. */
-@media (hover: none) {
+/* With a mouse, the actions wait under the card and slide out past its right edge. */
+@media (hover: hover) {
   .task-actions {
-    max-width: 7rem;
-    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  .task-row:hover .task-actions,
+  .task-row:focus-within .task-actions {
     opacity: 1;
+    transform: none;
+  }
+}
+
+/* Narrow windows have no free margin, so the page makes room for the actions. */
+@media (hover: hover) and (max-width: 53rem) {
+  main {
+    padding-right: 6.5rem;
   }
 }
 
@@ -134,12 +145,12 @@ summary {
   background: var(--danger-hover);
 }
 
-/* Finished tasks step back. */
-.task-row.completed {
-  background: transparent;
+/* Finished tasks step back. The card stays opaque, to hide the actions under it. */
+.task-row.completed .task-item {
+  background: var(--bg-bottom);
 }
 
-.task-row.completed:hover {
+.task-row.completed:hover .task-item {
   background: var(--surface);
 }
 

@@ -42,9 +42,8 @@ textarea {
 
 .task-actions {
   transition:
-    max-width 0.2s,
-    padding 0.2s,
-    opacity 0.2s;
+    transform 0.25s ease-out,
+    opacity 0.25s;
 }
 
 :focus-visible {
