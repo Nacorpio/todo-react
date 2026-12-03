@@ -6,6 +6,7 @@
   --surface: #262a4f;
   --surface-hover: #30355f;
   --border: #4a5085;
+  --border-hover: #5c63a0;
   --text: #eef0ff;
   --text-muted: #b6bbe0;
   --error: #ff9a9a;
@@ -43,7 +44,7 @@ main {
   gap: 0.75rem;
   width: 100%;
   margin-bottom: 0.5rem;
-  padding: 0.75rem;
+  padding: 1rem;
   font: inherit;
   text-align: left;
   color: var(--text);
@@ -55,11 +56,30 @@ main {
 
 .task-item:hover {
   background: var(--surface-hover);
+  border-color: var(--border-hover);
 }
 
 .task-date,
 dt {
   color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-left: 1rem;
+  padding-bottom: 0.15rem;
+}
+
+.due-date {
+  color: var(--error);
+  font-weight: bold;
+}
+
+.task-date,
+dd {
+  margin: 0;
+  font-size: 0.875rem;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .task-color {
@@ -127,7 +147,8 @@ dialog::backdrop {
 .task-form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1.5rem;
+  padding: 1rem;
 }
 
 .task-form h2 {
@@ -173,10 +194,14 @@ dialog::backdrop {
   overflow-wrap: anywhere;
 }
 
+summary {
+  margin: 1.5rem 0;
+}
+
 dl {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.25rem 1rem;
+  gap: 0.5rem 1.5rem;
   margin: 0;
 }
 

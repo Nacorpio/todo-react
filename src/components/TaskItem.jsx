@@ -12,10 +12,18 @@ function TaskItem({ task, onOpen, showStartDate }) {
   return (
     <li>
       <button type="button" className="task-item" onClick={() => onOpen(task.id)}>
+
         <span className="task-color" style={{ backgroundColor: task.color }} />
         <span className="task-title">{task.title}</span>
-        {showStartDate && <span className="task-date">Starts {task.startDate}</span>}
-        {task.dueDate && <span className="task-date">Due <span className="error">{task.dueDate}</span></span>}
+
+        {showStartDate && <span className="task-date">
+          Starts {task.startDate}
+        </span>}
+
+        {task.dueDate && <span className="task-date due-date">
+          Due {task.dueDate}
+        </span>}
+
       </button>
     </li>
   )
