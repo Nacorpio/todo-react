@@ -1,5 +1,44 @@
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
+export const DEFAULT_COLOR = '#3d7be8'
+
+/**
+ * Checks the values entered for a new task.
+ * @param {*} input The entered values: title, description, dueDate and color.
+ * @param {*} today The current date in "YYYY-MM-DD" format.
+ * @returns An object with one error message per invalid field. Empty when all values are valid.
+ */
+export function validateTask(input, today)
+{
+  const errors = {}
+
+  if (input.title.trim() === '') errors.title = 'Enter a title.'
+
+  if (input.dueDate !== '' && input.dueDate < today) {
+    errors.dueDate = 'Choose today or a later date, or leave it empty.'
+  }
+
+  return errors
+}
+
+/**
+ * Creates a task object from validated values.
+ * @param {*} input The entered values: title, description, dueDate and color.
+ * @param {*} id The unique id of the new task.
+ * @returns The new task, not completed.
+ */
+export function buildTask(input, id)
+{
+  return {
+    id,
+    title: input.title.trim(),
+    description: input.description.trim(),
+    dueDate: input.dueDate,
+    color: input.color,
+    completed: false,
+  }
+}
+
 /**
  * Returns a date string in "YYYY-MM-DD" format from a Date object.
  * @param {*} date The Date object to convert to a string.
