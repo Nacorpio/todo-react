@@ -82,9 +82,21 @@ main > h1 {
     transform 0.15s;
 }
 
-.footer svg {
+.footer a svg {
   width: 1.35rem;
   height: 1.35rem;
+}
+
+.built-with {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.react-logo {
+  width: 1.5rem;
+  height: 1.35rem;
+  color: #61dafb;
 }
 
 .footer a:hover {

@@ -81,7 +81,21 @@ function App() {
         </button>
       </div>
       <footer className="footer">
-        <span>Built with React</span>
+        <span className="built-with">
+          <svg
+            className="react-logo"
+            viewBox="-11.5 -10.23 23 20.46"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <circle r="2.05" fill="currentColor" stroke="none" />
+            <ellipse rx="11" ry="4.2" />
+            <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+            <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+          </svg>
+          Built with React
+        </span>
         {/* The icon has no text, so the label names the link. */}
         <a
           href="https://github.com/Nacorpio"
