@@ -1,15 +1,45 @@
 /* Task groups and task items. */
+/* Quiet group headings, so the tasks stand out. */
+.task-group h2,
 summary {
-  margin: 1.5rem 0;
-  font-size: 1.5rem;
-  font-weight: bold;
+  margin: 1.5rem 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+summary {
   cursor: pointer;
+}
+
+.count {
+  display: inline-block;
+  min-width: 1.5rem;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  text-align: center;
+  letter-spacing: 0;
+  color: var(--text);
+  background: var(--surface-hover);
+  border-radius: 999px;
 }
 
 .task-list {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.search {
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
 }
 
 .empty-state {
@@ -54,6 +84,7 @@ summary {
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
+  border-left: 0.4rem solid var(--task-color);
   border-radius: 0.5rem;
   cursor: pointer;
 }
@@ -61,6 +92,21 @@ summary {
 .task-item:hover {
   background: var(--surface-hover);
   border-color: var(--border-hover);
+  border-left-color: var(--task-color);
+}
+
+/* Finished tasks step back. */
+.task-item.completed {
+  background: transparent;
+}
+
+.task-item.completed:hover {
+  background: var(--surface);
+}
+
+.task-item.completed .task-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
 }
 
 .task-color {
@@ -98,8 +144,23 @@ summary {
   color: var(--success);
 }
 
-/* Must come after .task-date so its color wins. */
+/* Date labels shown as pills. */
+.task-date,
+.task-completed {
+  padding: 0.2rem 0.6rem;
+  background: var(--surface-hover);
+  border-radius: 999px;
+}
+
+/* Must come after .task-date so their colors win. */
 .due-date {
   color: var(--error);
+  background: rgb(255 90 110 / 20%);
+  font-weight: bold;
+}
+
+.today-date {
+  color: var(--warning);
+  background: rgb(255 190 60 / 18%);
   font-weight: bold;
 }

@@ -48,6 +48,14 @@ export function isOverdue(task)
   return getDaysDifference(new Date(), task.dueDate) < 0
 }
 
+export function isDueToday(task) 
+{
+  if (task.completed || !task.dueDate) 
+    return false
+
+  return getDaysDifference(new Date(), task.dueDate) === 0
+}
+
 export function getStartStatus(task) 
 {
   if (!task.startDate) 

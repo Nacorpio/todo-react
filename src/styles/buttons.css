@@ -19,6 +19,29 @@ button {
 .primary {
   width: 100%;
   padding: 0.75rem;
+  font-weight: 600;
+}
+
+/* The main action of the page and of each dialog. */
+.primary,
+.actions .accent {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.primary:hover,
+.actions .accent:hover {
+  background: var(--accent-hover);
+}
+
+.actions .danger {
+  margin-right: auto;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.actions .danger:hover {
+  background: var(--danger-hover);
 }
 
 /* Stays at the bottom of the screen while a long list scrolls behind it. */

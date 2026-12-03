@@ -11,4 +11,10 @@
   --text-muted: #b6bbe0;
   --success: #9aff9a;
   --error: #ff9a9a;
+  --warning: #ffce6b;
+  --accent: #4c63d9;
+  --accent-hover: #5870e6;
+  --danger: #a8354a;
+  --danger-hover: #bd4056;
+  --focus: #a9baff;
 }

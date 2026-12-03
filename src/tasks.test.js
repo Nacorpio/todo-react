@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getDueStatus, getStartStatus } from './utils/taskDates.js'
-import { buildTask, completeTask, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
+import { buildTask, completeTask, filterByTitle, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
 
 const today = '2026-12-03'
 
@@ -83,6 +83,23 @@ describe('sorting by due date', () => {
     const groups = groupTasks([task(''), task('2026-12-10'), task('2026-12-05')], today)
 
     expect(dueDates(groups.pending)).toEqual(['2026-12-05', '2026-12-10', ''])
+  })
+})
+
+describe('filterByTitle', () => {
+  const list = [{ title: 'Buy milk' }, { title: 'Write the README' }]
+  const titles = (query) => filterByTitle(list, query).map((t) => t.title)
+
+  it.each(['', '   '])('keeps every task for the blank search %j', (query) => {
+    expect(titles(query)).toEqual(['Buy milk', 'Write the README'])
+  })
+
+  it.each(['milk', 'MILK', '  Milk ', 'uy m'])('finds a task by %j', (query) => {
+    expect(titles(query)).toEqual(['Buy milk'])
+  })
+
+  it('finds nothing for text that no title contains', () => {
+    expect(titles('coffee')).toEqual([])
   })
 })
 

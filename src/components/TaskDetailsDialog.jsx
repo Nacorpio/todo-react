@@ -46,8 +46,12 @@ function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
             <dt>Start date</dt>
             <dd>{task.startDate || 'None'}</dd>
 
-            <dt>Due date</dt>
-            <dd>{task.dueDate || 'None'}</dd>
+            {task.dueDate && !task.completed && (
+              <>
+                <dt>Due date</dt>
+                <dd>{task.dueDate}</dd>
+              </>
+            )}
 
             {task.completedDate && (
               <>
@@ -74,10 +78,10 @@ function TaskDetailsDialog({ task, onComplete, onDelete, onClose }) {
           </dl>
 
           <div className="actions">
-            <button type="button" onClick={handleDelete}>Delete</button>
+            <button type="button" className="danger" onClick={handleDelete}>Delete</button>
             <button type="button" onClick={onClose}>Close</button>
             {!task.completed && (
-              <button type="button" onClick={handleComplete}>Mark as complete</button>
+              <button type="button" className="accent" onClick={handleComplete}>Mark as complete</button>
             )}
           </div>
         </div>

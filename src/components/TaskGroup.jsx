@@ -38,7 +38,7 @@ function TaskGroup({ title, tasks, onOpen, onComplete, showStartDate = false, co
     return (
       <details className="task-group">
         <summary>
-          {title} ({tasks.length})
+          {title} <span className="count">{tasks.length}</span>
         </summary>
         {content}
       </details>
@@ -53,7 +53,7 @@ function TaskGroup({ title, tasks, onOpen, onComplete, showStartDate = false, co
   return (
     <section className="task-group">
       <h2>
-        {title} ({tasks.length})
+        {title} <span className="count">{tasks.length}</span>
       </h2>
       {content}
     </section>

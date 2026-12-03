@@ -184,6 +184,21 @@ export function groupTasks(tasks, today)
 
 
 /**
+ * Returns the tasks whose title matches the search text.
+ * @param {*} tasks The tasks to search.
+ * @param {string} query The search text.
+ * @returns The matching tasks. All tasks when the search text is blank.
+ */
+export function filterByTitle(tasks, query)
+{
+  if (!query) return tasks
+
+  return tasks
+    .filter(task => task.title.trim().toLowerCase()
+      .includes(query.trim().toLowerCase()))
+}
+
+/**
  * Returns a new array where the task with the id is completed.
  * @param {*} tasks The current array of tasks.
  * @param {*} id The id of the task to complete.

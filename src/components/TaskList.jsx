@@ -1,4 +1,5 @@
-import { groupTasks } from '../tasks.js'
+import { useState } from 'react'
+import { filterByTitle, groupTasks } from '../tasks.js'
 import { useToday } from '../useToday.js'
 import TaskGroup from './TaskGroup.jsx'
 
@@ -14,6 +15,7 @@ import TaskGroup from './TaskGroup.jsx'
 function TaskList({ tasks, onOpen, onComplete }) 
 {
   const today = useToday()
+  const [query, setQuery] = useState('')
 
   if (tasks.length === 0) {
     return (
@@ -24,11 +26,21 @@ function TaskList({ tasks, onOpen, onComplete })
     )
   }
 
-  const groups = groupTasks(tasks, today)
+  const matches = filterByTitle(tasks, query)
+  const groups = groupTasks(matches, today)
   const actions = { onOpen, onComplete }
 
   return (
     <>
+      <input
+        type="search"
+        className="search"
+        aria-label="Search tasks by title"
+        placeholder="Search by title"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      {matches.length === 0 && <p className="empty-state">No tasks match your search.</p>}
       <TaskGroup title="Overdue" tasks={groups.overdue} {...actions} />
       <TaskGroup title="Due today" tasks={groups.dueToday} {...actions} />
       <TaskGroup title="Pending" tasks={groups.pending} {...actions} />

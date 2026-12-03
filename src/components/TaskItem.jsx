@@ -1,4 +1,16 @@
-import { getDueStatus, getStartStatus, isOverdue } from '../utils/taskDates'
+import { getDueStatus, getStartStatus, isDueToday, isOverdue } from '../utils/taskDates'
+
+/**
+ * Returns the classes of the date pill, colored by urgency.
+ * @param {*} task The task.
+ * @returns The class names.
+ */
+function dateClassName(task) {
+  if (isOverdue(task)) return 'task-date due-date'
+  if (isDueToday(task)) return 'task-date today-date'
+
+  return 'task-date'
+}
 
 /**
  * Represents a single task item in the task list. It displays the task's color, title, and due date (if available). 
@@ -29,11 +41,15 @@ function TaskItem({ task, onOpen, onComplete, showStartDate })
         disabled={task.completed}
         onChange={() => onComplete(task.id)}
       />
-      <button type="button" className="task-item" onClick={() => onOpen(task.id)}>
-        <span className="task-color" style={{ backgroundColor: task.color }} />
+      <button
+        type="button"
+        className={task.completed ? 'task-item completed' : 'task-item'}
+        style={{ '--task-color': task.color }}
+        onClick={() => onOpen(task.id)}
+      >
         <span className="task-title">{task.title}</span>
         {dateLabel && (
-          <span className={isOverdue(task) ? 'task-date due-date' : 'task-date'}>{dateLabel}</span>
+          <span className={dateClassName(task)}>{dateLabel}</span>
         )}
         {task.completed && <span className="task-completed">Completed</span>}
       </button>

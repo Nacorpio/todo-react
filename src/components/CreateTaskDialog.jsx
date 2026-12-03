@@ -155,7 +155,7 @@ function CreateTaskDialog({ open, onCreate, onClose }) {
 
         <div className="actions">
           <button type="button" onClick={handleClose}>Cancel</button>
-          <button type="submit">Create</button>
+          <button type="submit" className="accent">Create</button>
         </div>
       </form>
     </dialog>
