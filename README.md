@@ -4,18 +4,25 @@ Selected Frontend Project (Module 2, Project 4), built with React.
 
 ## Purpose
 
-_To be written during planning._
+A to-do list for people who want to keep track of a set of tasks, and see at a glance what is urgent and what can wait.
 
 ## Features
 
-_To be written during planning._
+- Create a task with a title, description, start date, due date and color
+- Input validation: a title is required, dates cannot be in the past, and the due date cannot be before the start date
+- Tasks grouped as Overdue, Due today, Pending, Upcoming and Completed
+- Open a task to see its details, mark it as complete or delete it
+- Relative dates such as "Due tomorrow", plus duration and time left
+- Tasks are still there after a page reload
 
 ## Technologies
 
 - React 19
 - Vite
-- JavaScript, HTML, CSS
+- JavaScript, HTML, CSS (Flexbox and Grid)
+- Vitest
 - Oxlint
+- GitHub Actions and GitHub Pages
 
 ## How to run
 
@@ -33,6 +40,7 @@ Other scripts:
 - `npm run build`: create a production build in `dist/`
 - `npm run preview`: serve the production build locally
 - `npm run lint`: check the code
+- `npm test`: run the unit tests
 
 ## How data is saved
 
@@ -40,4 +48,4 @@ Tasks are saved in the browser's `localStorage` under the key `todo-react.tasks`
 
 ## Live demo
 
-_Link added after deployment._
+https://nacorpio.github.io/todo-react/

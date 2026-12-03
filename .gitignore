@@ -30,3 +30,6 @@ desktop.ini
 # Environment files (never commit secrets)
 .env
 .env.*
+
+# Local tool files
+.claude/
