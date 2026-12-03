@@ -88,8 +88,8 @@ function TaskList({ tasks, view, onViewChange, onCreate, onOpen, onComplete, onR
           <TaskGroup tasks={groups.completed} {...shared} />
         ) : (
           <>
-            <TaskGroup title="Overdue" tasks={groups.overdue} {...shared} />
-            <TaskGroup title="Due today" tasks={groups.dueToday} {...shared} />
+            <TaskGroup title="Overdue" tone="overdue" tasks={groups.overdue} {...shared} />
+            <TaskGroup title="Due today" tone="today" tasks={groups.dueToday} {...shared} />
             <TaskGroup title="Pending" tasks={groups.pending} {...shared} />
             <TaskGroup title="Upcoming" tasks={groups.upcoming} {...shared} showStartDate />
           </>

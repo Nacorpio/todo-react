@@ -9,7 +9,8 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgb(5 7 20 / 70%);
+  background: rgb(5 7 20 / 55%);
+  backdrop-filter: blur(6px);
 }
 
 /* Create task form. */

@@ -48,11 +48,19 @@ function TaskDetailsDialog({ task, onComplete, onReopen, onDelete, onClose }) {
           </h2>
           <p className="details-description">{task.description || 'No description.'}</p>
           <dl>
-            <dt>Created date</dt>
-            <dd>{task.createdDate || 'None'}</dd>
+            {task.createdDate && (
+              <>
+                <dt>Created date</dt>
+                <dd>{task.createdDate}</dd>
+              </>
+            )}
 
-            <dt>Start date</dt>
-            <dd>{task.startDate || 'None'}</dd>
+            {task.startDate && (
+              <>
+                <dt>Start date</dt>
+                <dd>{task.startDate}</dd>
+              </>
+            )}
 
             {task.dueDate && !task.completed && (
               <>
