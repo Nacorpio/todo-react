@@ -80,6 +80,12 @@ function App() {
           Create new Task
         </button>
       </div>
+      <footer className="footer">
+        <span>Built with React</span>
+        <a href="https://github.com/Nacorpio" target="_blank" rel="noreferrer">
+          Nacorpio on GitHub
+        </a>
+      </footer>
       <CreateTaskDialog
         open={isCreating}
         onCreate={handleCreate}
