@@ -224,7 +224,7 @@
 .task-date {
   margin: 0;
   padding-bottom: 0.15rem;
-  color: var(--text-muted);
+  color: var(--text);
   font-size: 0.875rem;
   text-align: right;
   text-overflow: ellipsis;
@@ -247,7 +247,8 @@
 .task-date,
 .task-completed {
   padding: 0.2rem 0.6rem;
-  background: var(--surface-hover);
+  /* See-through white, so the pill stays lighter than the card, hovered or not. */
+  background: rgb(255 255 255 / 12%);
   border-radius: 999px;
 }
 
