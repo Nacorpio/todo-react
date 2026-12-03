@@ -53,6 +53,7 @@ header h1 {
 /* The title on the left, the progress on the right. A narrow screen wraps the
    progress onto its own line, still to the right. */
 .site-header {
+  background: var(--header);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -77,13 +78,13 @@ header h1 {
   width: 7rem;
   height: 0.4rem;
   overflow: hidden;
-  background: var(--bg-bottom);
+  background: rgb(255 255 255 / 14%);
   border: 0;
   border-radius: 999px;
 }
 
 .progress progress::-webkit-progress-bar {
-  background: var(--bg-bottom);
+  background: transparent;
 }
 
 .progress progress::-webkit-progress-value {

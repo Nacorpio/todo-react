@@ -12,6 +12,9 @@
   /* Opaque, so the sticky toolbar can use the same color and hide what scrolls behind it. */
   --container: #21244a;
 
+  /* A shade darker than the container, to set the header apart. */
+  --header: #171a38;
+
   /* See-through dark, so the tab row sits a shade below its container. */
   --tab-bar: rgb(8 10 30 / 35%);
 
