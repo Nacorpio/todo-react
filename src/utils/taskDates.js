@@ -9,6 +9,16 @@ function startOfDay(date)
   return d
 }
 
+/**
+ * Formats a saved date for display, for example "2026-12-01" as "1 Dec 2026".
+ * @param {string} dateString A date in "YYYY-MM-DD" format.
+ * @returns The formatted date.
+ */
+export function formatDate(dateString) {
+  // TODO(human): return the date as "1 Dec 2026" instead of the saved text.
+  return dateString
+}
+
 export function getDaysDifference(from, to) {
   return Math.round((startOfDay(to) - startOfDay(from)) / MS_PER_DAY)
 }

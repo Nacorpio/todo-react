@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import CreateTaskDialog from './components/CreateTaskDialog.jsx'
 import InfoStrip from './components/InfoStrip.jsx'
+import StatsStrip from './components/StatsStrip.jsx'
 import TaskDetailsDialog from './components/TaskDetailsDialog.jsx'
 import TaskList from './components/TaskList.jsx'
 import { createSampleTasks } from './sampleTasks.js'
 import { loadTasks, saveTasks } from './storage.js'
-import { completeTask, describeProgress, removeTask, reopenTask } from './tasks.js'
+import { completeTask, removeTask, reopenTask, updateTask } from './tasks.js'
 import { useToday } from './useToday.js'
 
 /**
@@ -20,14 +22,15 @@ function App() {
     loadTasks(import.meta.env.DEV ? createSampleTasks() : []),
   )
   const [isCreating, setIsCreating] = useState(false)
+  const [editingId, setEditingId] = useState(null)
   const [openId, setOpenId] = useState(null)
   // The selected tab: 'active' or 'completed'.
   const [view, setView] = useState('active')
   // Sample tasks are only placeholders, so nothing is saved until the user changes something.
   const [isDirty, setIsDirty] = useState(false)
   const openTask = tasks.find((task) => task.id === openId) ?? null
+  const editingTask = tasks.find((task) => task.id === editingId) ?? null
   const today = useToday()
-  const completedCount = tasks.filter((task) => task.completed).length
 
   // Save after every change to the tasks.
   useEffect(() => {
@@ -40,6 +43,26 @@ function App() {
     setTasks(change)
   }
 
+  function transitionTaskView(change) {
+    const update = () => flushSync(change)
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (!reduceMotion && document.startViewTransition) {
+      document.startViewTransition(update)
+      return
+    }
+
+    update()
+  }
+
+  function handleOpenTask(id) {
+    if (id !== openId) transitionTaskView(() => setOpenId(id))
+  }
+
+  function handleCloseTask() {
+    if (openId) transitionTaskView(() => setOpenId(null))
+  }
+
   /*
     * Handles the creation of a new task by adding it to the current list of tasks.
     * @param {Object} task The new task object to add to the list.
@@ -47,6 +70,26 @@ function App() {
   function handleCreate(task) {
     updateTasks((current) => [...current, task])
     setView('active') // Show the new task.
+  }
+
+  function handleUpdate(id, input) {
+    updateTasks((current) => updateTask(current, id, input))
+  }
+
+  function handleEditTask(id) {
+    setOpenId(null)
+    setEditingId(id)
+  }
+
+  function handleSeed() {
+    const proceed = window.confirm(
+      'Replace all current tasks with demonstration tasks? This cannot be undone.',
+    )
+    if (!proceed) return
+
+    updateTasks(createSampleTasks())
+    setView('active')
+    setOpenId(null)
   }
 
   function handleComplete(id) {
@@ -71,26 +114,26 @@ function App() {
             <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
             To-Do List
           </h1>
-          {tasks.length > 0 && (
-            <div className="progress">
-              <p>{describeProgress(tasks)}</p>
-              <progress value={completedCount} max={tasks.length} aria-label="Completed tasks" />
-            </div>
-          )}
         </div>
-        <InfoStrip tasks={tasks} today={today} onOpen={setOpenId} />
+        <InfoStrip tasks={tasks} today={today} onOpen={handleOpenTask} />
+        <StatsStrip tasks={tasks} today={today} />
       </header>
       <div className="card content">
-        <TaskList
-          tasks={tasks}
-          view={view}
-          onViewChange={setView}
-          onCreate={() => setIsCreating(true)}
-          onOpen={setOpenId}
-          onComplete={handleComplete}
-          onReopen={handleReopen}
-          onDelete={handleDelete}
-        />
+        <div className="content-wrapper">
+          <TaskList
+            tasks={tasks}
+            view={view}
+            onViewChange={setView}
+            onCreate={() => setIsCreating(true)}
+            onSeed={handleSeed}
+            onOpen={handleOpenTask}
+            activeId={openId}
+            onComplete={handleComplete}
+            onReopen={handleReopen}
+            onEdit={setEditingId}
+            onDelete={handleDelete}
+          />
+        </div>
       </div>
       <footer className="footer">
         <span className="built-with">
@@ -122,16 +165,23 @@ function App() {
         </a>
       </footer>
       <CreateTaskDialog
-        open={isCreating}
+        key={editingTask?.id ?? 'create-task'}
+        open={isCreating || Boolean(editingTask)}
+        task={editingTask}
         onCreate={handleCreate}
-        onClose={() => setIsCreating(false)}
+        onUpdate={handleUpdate}
+        onClose={() => {
+          setIsCreating(false)
+          setEditingId(null)
+        }}
       />
       <TaskDetailsDialog
         task={openTask}
         onComplete={handleComplete}
         onReopen={handleReopen}
+        onEdit={handleEditTask}
         onDelete={handleDelete}
-        onClose={() => setOpenId(null)}
+        onClose={handleCloseTask}
       />
     </main>
   )

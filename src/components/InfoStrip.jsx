@@ -1,4 +1,4 @@
-import { findNextDeadline } from '../tasks.js'
+import { describeProgress, findNextDeadline } from '../tasks.js'
 import { getDueStatus } from '../utils/taskDates.js'
 
 /**
@@ -25,19 +25,31 @@ function writeDate(dateString) {
  */
 function InfoStrip({ tasks, today, onOpen }) {
   const next = findNextDeadline(tasks, today)
+  const completedCount = tasks.filter((task) => task.completed).length
 
   return (
     <section className="info-strip" aria-label="Overview">
       <div>
         <p className="info-label">Today</p>
         <p>
-          <time dateTime={today}>{writeDate(today)}</time>
+          <time className="today-date-text" dateTime={today}>{writeDate(today)}</time>
         </p>
       </div>
+      {tasks.length > 0 && (
+        <div className="progress">
+          <p className="info-label">{describeProgress(tasks)}</p>
+          <progress value={completedCount} max={tasks.length} aria-label="Completed tasks" />
+        </div>
+      )}
       <div className="info-next">
         <p className="info-label">Next deadline</p>
         {next ? (
           <button type="button" className="next-task" onClick={() => onOpen(next.id)}>
+            <span
+              className="next-alert"
+              style={{ backgroundColor: next.color }}
+              aria-hidden="true"
+            />
             <span className="next-title">{next.title}</span>
             <span className={next.dueDate === today ? 'next-due today' : 'next-due'}>{getDueStatus(next, today)}</span>
           </button>

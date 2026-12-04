@@ -17,21 +17,22 @@ export const DESCRIPTION_MAX_LENGTH = 500
  * Checks the values entered for a new task.
  * @param {*} input The entered values: title, description, dueDate and color.
  * @param {*} today The current date in "YYYY-MM-DD" format.
+ * @param {boolean} allowPastDates Whether existing past dates may be edited.
  * @returns An object with one error message per invalid field. Empty when all values are valid.
  */
-export function validateTask(input, today) {
+export function validateTask(input, today, allowPastDates = false) {
   const errors = {};
 
   if (input.title.trim() === '')
     errors.title = 'Enter a title.';
 
-  if (input.startDate !== '' && input.startDate < today) {
+  if (!allowPastDates && input.startDate !== '' && input.startDate < today) {
     errors.startDate = 'Choose today or a later date, or leave it empty.';
   }
 
   if (input.dueDate !== '' && input.startDate !== '' && input.dueDate < input.startDate) {
     errors.dueDate = 'Choose a due date that is the same or later than the start date.';
-  } else if (input.dueDate !== '' && input.dueDate < today) {
+  } else if (!allowPastDates && input.dueDate !== '' && input.dueDate < today) {
     errors.dueDate = 'Choose today or a later date, or leave it empty.';
   }
 
@@ -55,6 +56,28 @@ export function buildTask(input, id) {
     color: input.color,
     completed: false,
   };
+}
+
+/**
+ * Updates the editable fields of one task while preserving its identity and status metadata.
+ * @param {Array} tasks The current tasks.
+ * @param {string} id The task id to update.
+ * @param {*} input The edited task values.
+ * @returns The updated task collection.
+ */
+export function updateTask(tasks, id, input) {
+  return tasks.map((task) =>
+    task.id === id
+      ? {
+          ...task,
+          title: input.title.trim(),
+          description: input.description.trim(),
+          startDate: input.startDate,
+          dueDate: input.dueDate,
+          color: input.color,
+        }
+      : task,
+  )
 }
 
 /**

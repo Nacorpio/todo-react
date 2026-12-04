@@ -2,16 +2,21 @@
 /* The tabs and the tasks they show. */
 .task-panel {
   margin-top: 0.5rem;
+  padding: 0;
+  background: color-mix(in srgb, var(--header) 92%, black);
+  border: 1px solid color-mix(in srgb, var(--divider) 65%, transparent);
+  border-radius: 0.75rem 0.75rem 0 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
 }
 
 /* Tabs for the active and completed tasks. */
 .tabs {
   display: flex;
-  gap: 0.3rem;
-  margin-bottom: 0.75rem;
-  padding: 0.3rem;
-  background: var(--tab-bar);
-  border-radius: 0.75rem;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  background: inherit;
+  border-radius: 0;
   /* Shaded from the top and lit along the bottom, so the row looks sunken. */
   box-shadow:
     inset 0 2px 6px rgb(5 7 20 / 60%),
@@ -19,67 +24,133 @@
 }
 
 .tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 1;
   padding: 0.6rem;
   font-weight: 600;
-  color: var(--text-muted);
-  background: none;
+  color: color-mix(in srgb, var(--text-muted) 70%, var(--header));
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--header) 85%, var(--container)) 92%,
+    black
+  );
   border: 0;
-  border-radius: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--divider) 45%, transparent);
+  border-radius: 0;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    var(--shadow-button);
 }
 
 .tab:hover {
   color: var(--text);
-  background: rgb(255 255 255 / 6%);
+  background: var(--surface-hover);
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
 /* The selected tab is raised out of the row, with an accent line along its foot. */
 .tab[aria-pressed='true'] {
   color: var(--text);
-  background: linear-gradient(180deg, rgb(255 255 255 / 8%), transparent), var(--surface-hover);
+  border-top: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--header) 85%, var(--container)) 92%,
+    black
+  );
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 18%),
-    inset 0 -3px 0 var(--accent-hover),
-    var(--shadow-card);
+    inset 0 2px 0 rgb(255 255 255 / 22%),
+    var(--shadow-button);
+}
+
+.tab[aria-pressed='true']:hover {
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 34%),
+    var(--shadow-button-raised);
 }
 
 /* Counts in the tabs: light gray in the sunken row, solid light on the raised tab. */
 .tab .count {
-  background: rgb(255 255 255 / 18%);
+  margin-left: 0.65rem;
+  transform: scale(0.9);
+  background: linear-gradient(180deg, rgb(255 255 255 / 14%), transparent),
+    rgb(255 255 255 / 18%);
 }
 
 .tab[aria-pressed='true'] .count {
   color: var(--bg-bottom);
-  background: var(--text);
+  background: linear-gradient(180deg, #fff, var(--text));
 }
 
 /* Quiet group headings, so the tasks stand out. */
-.task-group h2 {
-  margin: 1.5rem 0 0.75rem;
+.task-group-heading {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--header) 85%, var(--container)) 92%,
+    black
+  );
+}
+
+.task-group-heading h2 {
+  display: flex;
+  align-items: center;
+  margin: 0;
   font-size: 0.8125rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.task-group.overdue h2 {
+.task-groups {
+  padding: 0;
+}
+
+.task-group.ungrouped > .task-list > .task-row:first-child {
+  margin-top: 0.75rem;
+}
+
+.task-group.overdue .task-group-heading h2 {
   color: var(--error);
 }
 
-.task-group.today h2 {
+.task-group-heading h2 .count {
+  align-self: center;
+  margin-left: 0.65rem;
+}
+
+.task-group-icon {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.65rem;
+}
+
+.task-group.today .task-group-heading h2 {
   color: var(--warning);
 }
 
 .count {
-  display: inline-block;
+  display: inline-grid;
+  place-items: center;
   min-width: 1.5rem;
   margin-left: 0.4rem;
-  padding: 0.1rem 0.45rem;
+  padding: 0.1rem 0.45rem 0.2rem;
+  line-height: 1;
   text-align: center;
+  vertical-align: middle;
   letter-spacing: 0;
   color: var(--text);
-  background: var(--surface-hover);
+  background: linear-gradient(180deg, rgb(255 255 255 / 8%), transparent),
+    var(--surface-hover);
   border-radius: 999px;
 }
 
@@ -92,10 +163,10 @@
 .search {
   flex: 1;
   min-width: 0;
-  padding: 0.75rem;
+  padding: 0.6rem 0.75rem;
   font: inherit;
   color: var(--text);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--container) 92%, black);
   border: 1px solid var(--border);
   border-radius: 0.5rem;
 }
@@ -123,7 +194,8 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0;
+  border-radius: 0;
   animation: pop-in 0.25s ease-out;
 }
 
@@ -139,30 +211,41 @@
   gap: 0.75rem;
   flex: 1;
   min-width: 0;
-  padding: 1rem;
+  padding: 0.8rem 1rem;
   font: inherit;
   text-align: left;
   color: var(--text);
-  background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 40%), var(--surface);
-  border: 1px solid var(--border);
-  border-left: 0.4rem solid var(--task-color);
-  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--container) 92%, black);
+  border: 1px solid color-mix(in srgb, var(--divider) 55%, transparent);
+  border-radius: 0;
   cursor: pointer;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-button);
 }
 
 .task-row:hover .task-item {
-  background: var(--surface-hover);
-  border-color: var(--border-hover);
-  border-left-color: var(--task-color);
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--container) 92%, black) 75%,
+    var(--surface-hover)
+  );
+  border-color: color-mix(in srgb, var(--border-hover) 55%, var(--divider));
+  box-shadow:
+    inset 0.4rem 0 color-mix(in srgb, var(--task-color) 72%, white),
+    var(--shadow-button);
+}
+
+.task-row:hover .task-title {
+  color: var(--text);
 }
 
 /* Without hover, as on touch screens, the actions are always visible. */
 .task-actions {
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding-left: 0.5rem;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 0;
+  padding-left: 0;
+  border: 1px solid color-mix(in srgb, var(--divider) 45%, transparent);
 }
 
 /* With a mouse, the actions wait under the card and slide out past its right edge. */
@@ -194,10 +277,12 @@
 .task-action {
   flex: 0 0 auto;
   width: 2.25rem;
-  height: 2.25rem;
+  height: auto;
+  display: grid;
+  place-items: center;
   color: var(--text);
   border: 0;
-  border-radius: 0.5rem;
+  border-radius: 0;
 }
 
 .task-action.complete {
@@ -210,11 +295,21 @@
 
 .task-action.reopen {
   background: var(--surface-hover);
-  border: 1px solid var(--border-hover);
+  border: 0;
 }
 
 .task-action.reopen:hover {
   background: var(--border);
+}
+
+.task-action.edit {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.task-action.edit:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
 }
 
 .task-action.delete {
@@ -226,19 +321,15 @@
 }
 
 /* Finished tasks step back. The card stays opaque, to hide the actions under it. */
-.task-row.completed .task-item {
-  background: var(--bg-bottom);
-}
-
-.task-row.completed:hover .task-item {
-  background: var(--surface);
-}
-
 .task-row.completed .task-title {
   color: var(--text-muted);
-  text-decoration: line-through;
-  text-decoration-color: var(--success);
-  text-decoration-thickness: 2px;
+}
+
+.task-complete-icon {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--success);
 }
 
 .task-color {
@@ -250,6 +341,7 @@
 .task-title {
   flex: 1;
   min-width: 0;
+  color: var(--text-muted);
   overflow-wrap: anywhere;
   margin-left: 0.5rem; 
 }
@@ -257,12 +349,13 @@
 .task-date {
   margin: 0;
   padding-bottom: 0.15rem;
-  color: var(--text);
+  color: var(--text-muted);
   font-size: 0.875rem;
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
+  transform: scale(0.9);
 }
 
 .task-completed {
@@ -280,29 +373,61 @@
 .task-date,
 .task-completed {
   padding: 0.2rem 0.6rem;
-  /* See-through white, so the pill stays lighter than the card, hovered or not. */
-  background: rgb(255 255 255 / 12%);
-  border: 1px solid rgb(255 255 255 / 14%);
+  background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 40%), var(--header);
+  border: 1px solid var(--divider);
   border-radius: 999px;
-  /* A light top edge and a small shadow below give the pill depth. */
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 15%),
-    0 1px 3px rgb(5 7 20 / 50%);
+    var(--shadow-button);
+}
+
+.task-date {
+  padding-inline: 0.8rem;
+  background: color-mix(in srgb, var(--header) 92%, var(--container));
 }
 
 /* Must come after .task-date so their colors win. */
 .due-date {
-  color: var(--error);
-  background: rgb(255 90 110 / 20%);
-  border-color: rgb(255 90 110 / 45%);
+  color: color-mix(in srgb, var(--error) 72%, var(--header));
+  background: color-mix(in srgb, var(--error) 8%, var(--header));
+  border-color: color-mix(in srgb, var(--error) 38%, var(--divider));
   font-weight: bold;
 }
 
 .today-date {
-  color: var(--warning);
-  background: rgb(255 190 60 / 18%);
-  border-color: rgb(255 190 60 / 45%);
+  color: color-mix(in srgb, var(--warning) 72%, var(--header));
+  background: color-mix(in srgb, var(--warning) 8%, var(--header));
+  border-color: color-mix(in srgb, var(--warning) 38%, var(--divider));
   font-weight: bold;
+}
+
+.task-completed {
+  background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 40%),
+    color-mix(in srgb, var(--success) 10%, var(--header));
+  border-color: color-mix(in srgb, var(--success) 32%, var(--divider));
+}
+
+.task-row:hover .task-date {
+  color: var(--text);
+  background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 40%), var(--header);
+}
+
+.task-row:hover .task-date:not(.due-date):not(.today-date) {
+  border-color: var(--border-hover);
+}
+
+.task-row:hover .due-date {
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 68%, var(--divider));
+  background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 40%),
+    color-mix(in srgb, var(--error) 14%, var(--header));
+}
+
+.task-row:hover .today-date {
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 68%, var(--divider));
+  background: linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 40%),
+    color-mix(in srgb, var(--warning) 14%, var(--header));
 }
 
 /* On narrow screens the date goes under the title, so the title keeps its width. */

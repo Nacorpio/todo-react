@@ -3,23 +3,25 @@
 {
   color-scheme: dark;
   
-  --bg-top: #2b2d5c;
-  --bg-bottom: #12162e;
+  --task-row-background: #0c0f21;
+
+  --bg-top: color-mix(in srgb, var(--task-row-background) 80%, white);
+  --bg-bottom: var(--task-row-background);
   
-  --surface: #262a4f;
-  --surface-hover: #30355f;
+  --surface: color-mix(in srgb, var(--task-row-background) 80%, white);
+  --surface-hover: color-mix(in srgb, var(--task-row-background) 72%, white);
   
   /* Opaque, so the sticky toolbar can use the same color and hide what scrolls behind it. */
-  --container: #21244a;
+  --container: color-mix(in srgb, var(--task-row-background) 87%, white);
 
-  /* A shade darker than the container, to set the header apart. */
-  --header: #171a38;
+  /* Lighter and darker neutral surfaces all derive from the task-row base color. */
+  --header: color-mix(in srgb, var(--task-row-background) 92%, white);
 
-  /* See-through dark, so the tab row sits a shade below its container. */
-  --tab-bar: rgb(8 10 30 / 35%);
+  --tab-bar: color-mix(in srgb, var(--task-row-background) 86%, black);
 
-  --border: #4a5085;
-  --border-hover: #6870b1;
+  --border: color-mix(in srgb, var(--task-row-background) 62%, white);
+  --border-hover: color-mix(in srgb, var(--task-row-background) 50%, white);
+  --divider: color-mix(in srgb, var(--task-row-background) 78%, white);
   
   --text: #eef0ff;
   --text-muted: #b6bbe0;
@@ -38,4 +40,6 @@
 
   --shadow-card: 0 0.125rem 0.5rem rgb(5 7 20 / 40%);
   --shadow-raised: 0 0.5rem 1.5rem rgb(5 7 20 / 55%);
+  --shadow-button: 0 0.0625rem 0.25rem rgb(5 7 20 / 24%);
+  --shadow-button-raised: 0 0.1875rem 0.5rem rgb(5 7 20 / 32%);
 }

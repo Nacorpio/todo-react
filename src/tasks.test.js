@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getDueStatus, getStartStatus } from './utils/taskDates.js'
-import { buildTask, completeTask, describeProgress, filterByTitle, findNextDeadline, reopenTask, groupTasks, removeTask, toDateString, validateTask } from './tasks.js'
+import { buildTask, completeTask, describeProgress, filterByTitle, findNextDeadline, reopenTask, groupTasks, removeTask, toDateString, updateTask, validateTask } from './tasks.js'
 
 const today = '2026-12-03'
 
@@ -215,6 +215,37 @@ describe('buildTask', () => {
       color: '#3d7be8',
       completed: false,
     })
+  })
+})
+
+describe('updateTask', () => {
+  it('edits fields while preserving task identity and status metadata', () => {
+    const task = {
+      id: 'task-1',
+      title: 'Old title',
+      description: 'Old description',
+      createdDate: '2026-12-01',
+      startDate: '',
+      dueDate: '',
+      color: '#3d7be8',
+      completed: true,
+      completedDate: '2026-12-03',
+    }
+
+    expect(updateTask([task], task.id, {
+      title: '  New title  ',
+      description: ' New description ',
+      startDate: '2026-12-05',
+      dueDate: '2026-12-06',
+      color: '#d64545',
+    })).toEqual([{
+      ...task,
+      title: 'New title',
+      description: 'New description',
+      startDate: '2026-12-05',
+      dueDate: '2026-12-06',
+      color: '#d64545',
+    }])
   })
 })
 

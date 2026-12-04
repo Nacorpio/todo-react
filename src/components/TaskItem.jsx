@@ -19,14 +19,16 @@ function dateClassName(task, today) {
  * @param {*} props The properties for the TaskItem component.
  * @param {Object} props.task The task object containing id, title, color, and dueDate.
  * @param {function} props.onOpen The callback function to call when the task item is clicked.
+ * @param {string} props.activeId The currently opened task id.
  * @param {function} props.onComplete The callback function to call when the complete button is pressed.
  * @param {function} props.onReopen The callback function to call when a completed task is reopened.
+ * @param {function} props.onEdit The callback function to edit the task.
  * @param {function} props.onDelete The callback function to call when the task is deleted.
  * @param {boolean} [props.showStartDate] Whether to show the start date.
  * @param {string} props.today Today's date in "YYYY-MM-DD" format.
  * @returns The task item element as a list item with buttons to open, complete or reopen, and delete the task.
  */
-function TaskItem({ task, onOpen, onComplete, onReopen, onDelete, showStartDate, today }) 
+function TaskItem({ task, onOpen, activeId, onComplete, onReopen, onEdit, onDelete, showStartDate, today }) 
 {
   // Determine the label to display for the task's date based on whether to show the start date or due date.
   const dateLabel = showStartDate
@@ -42,9 +44,26 @@ function TaskItem({ task, onOpen, onComplete, onReopen, onDelete, showStartDate,
   return (
     <li
       className={task.completed ? 'task-row completed' : 'task-row'}
-      style={{ '--task-color': task.color }}
+      style={{
+        '--task-color': task.color,
+        viewTransitionName: activeId === task.id ? 'none' : `task-${task.id}`,
+      }}
     >
       <button type="button" className="task-item" onClick={() => onOpen(task.id)}>
+        {task.completed && (
+          <svg
+            className="task-complete-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 12 4 4 8-9" />
+          </svg>
+        )}
         <span className="task-title">{task.title}</span>
         {dateLabel && (
           <span className={dateClassName(task, today)}>{dateLabel}</span>
@@ -74,6 +93,15 @@ function TaskItem({ task, onOpen, onComplete, onReopen, onDelete, showStartDate,
             ✓
           </button>
         )}
+        <button
+          type="button"
+          className="task-action edit"
+          title="Edit task"
+          aria-label={`Edit "${task.title}"`}
+          onClick={() => onEdit(task.id)}
+        >
+          ✎
+        </button>
         <button
           type="button"
           className="task-action delete"

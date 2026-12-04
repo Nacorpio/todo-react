@@ -26,13 +26,16 @@ function emptyMessage(showCompleted, query) {
  * @param {string} props.view The selected tab: 'active' or 'completed'.
  * @param {function} props.onViewChange The callback function to call when a tab is pressed.
  * @param {function} props.onCreate The callback function to call when the create button is pressed.
+ * @param {function} props.onSeed The callback function to replace tasks with demonstration tasks.
  * @param {function} props.onOpen The callback function to call when a task is opened.
+ * @param {string} props.activeId The currently opened task id.
  * @param {function} props.onComplete The callback function to call when a task is completed from the list.
  * @param {function} props.onReopen The callback function to call when a completed task is reopened.
+ * @param {function} props.onEdit The callback function to edit a task.
  * @param {function} props.onDelete The callback function to call when a task is deleted from the list.
  * @returns The task list element containing grouped tasks.
  */
-function TaskList({ tasks, view, onViewChange, onCreate, onOpen, onComplete, onReopen, onDelete }) 
+function TaskList({ tasks, view, onViewChange, onCreate, onSeed, onOpen, activeId, onComplete, onReopen, onEdit, onDelete }) 
 {
   const today = useToday()
   const [query, setQuery] = useState('')
@@ -42,20 +45,28 @@ function TaskList({ tasks, view, onViewChange, onCreate, onOpen, onComplete, onR
       Create new Task
     </button>
   )
+  const seedButton = (
+    <button type="button" className="seed-tasks" onClick={onSeed}>
+      Seed with Tasks
+    </button>
+  )
 
   if (tasks.length === 0) {
     return (
       <div className="empty-state">
         <h2>No tasks yet</h2>
         <p>Create your first task, and it will show up here.</p>
-        {createButton}
+        <div className="empty-actions">
+          {createButton}
+          {seedButton}
+        </div>
       </div>
     )
   }
 
   const matches = filterByTitle(tasks, query)
   const groups = groupTasks(matches, today)
-  const shared = { today, onOpen, onComplete, onReopen, onDelete }
+  const shared = { today, onOpen, activeId, onComplete, onReopen, onEdit, onDelete }
   const completedCount = groups.completed.length
   const activeCount = matches.length - completedCount
   const showCompleted = view === 'completed'
@@ -73,6 +84,7 @@ function TaskList({ tasks, view, onViewChange, onCreate, onOpen, onComplete, onR
           onChange={(event) => setQuery(event.target.value)}
         />
         {createButton}
+        {seedButton}
       </div>
       <section className="task-panel">
         <TaskTabs
@@ -83,17 +95,19 @@ function TaskList({ tasks, view, onViewChange, onCreate, onOpen, onComplete, onR
             { id: 'completed', label: 'Completed', count: completedCount },
           ]}
         />
-        {isEmpty && <p className="empty-state">{emptyMessage(showCompleted, query)}</p>}
-        {showCompleted ? (
-          <TaskGroup tasks={groups.completed} {...shared} />
-        ) : (
-          <>
-            <TaskGroup title="Overdue" tone="overdue" tasks={groups.overdue} {...shared} />
-            <TaskGroup title="Due today" tone="today" tasks={groups.dueToday} {...shared} />
-            <TaskGroup title="Pending" tasks={groups.pending} {...shared} />
-            <TaskGroup title="Upcoming" tasks={groups.upcoming} {...shared} showStartDate />
-          </>
-        )}
+        <div className="task-groups">
+          {isEmpty && <p className="empty-state">{emptyMessage(showCompleted, query)}</p>}
+          {showCompleted ? (
+            <TaskGroup tasks={groups.completed} {...shared} />
+          ) : (
+            <>
+              <TaskGroup title="Overdue" tone="overdue" tasks={groups.overdue} {...shared} />
+              <TaskGroup title="Due today" tone="today" tasks={groups.dueToday} {...shared} />
+              <TaskGroup title="Pending" tasks={groups.pending} {...shared} />
+              <TaskGroup title="Upcoming" tasks={groups.upcoming} {...shared} showStartDate />
+            </>
+          )}
+        </div>
       </section>
     </>
   )

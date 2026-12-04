@@ -37,9 +37,15 @@ header h1 {
   align-items: center;
   gap: 0.75rem;
   margin: 0;
-  font-size: 1.75rem;
-  letter-spacing: -0.02em;
-  background: linear-gradient(90deg, var(--text), var(--text-muted));
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  background: linear-gradient(
+    90deg,
+    var(--text),
+    color-mix(in srgb, var(--accent) 28%, var(--text)) 70%,
+    var(--text-muted)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -48,10 +54,25 @@ header h1 {
 .logo {
   width: 2.25rem;
   height: 2.25rem;
+  margin-top: 0.25rem;
+  margin-right: 0.25rem;
 }
 
 /* One container for the header, darker than the one below. It must come after .card. */
 .page-header {
+  padding: 1.25rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--header) 94%, white),
+    var(--header) 38%,
+    color-mix(in srgb, var(--header) 92%, black)
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    var(--shadow-card);
+}
+
+.content {
   background: var(--header);
 }
 
@@ -62,6 +83,7 @@ header h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 1rem;
+  padding-bottom: 0.25rem;
 }
 
 .progress {
@@ -78,11 +100,23 @@ header h1 {
   margin: 0;
 }
 
+.info-strip > .progress {
+  justify-self: end;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  text-align: right;
+}
+
+.info-strip > .progress .info-label {
+  white-space: nowrap;
+}
+
 /* The native bar is restyled, once for Chrome and Safari and once for Firefox. */
 .progress progress {
   appearance: none;
   width: 100%;
-  height: 0.4rem;
+  height: 0.7rem;
   overflow: hidden;
   background: rgb(255 255 255 / 14%);
   border: 0;
@@ -164,15 +198,14 @@ header h1 {
 
 /* Today's date on the left, the next deadline on the right. */
 .info-strip {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(10rem, 0.6fr);
+  align-items: end;
   gap: 0.75rem 1.5rem;
   margin-top: 1rem;
-  padding-top: 0.75rem;
+  padding: 0.75rem 0.25rem 0;
   /* The divider between the two sections of the header. */
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--divider);
 }
 
 .info-strip p {
@@ -187,42 +220,212 @@ header h1 {
   color: var(--text-muted);
 }
 
+.today-date-text {
+  font-size: 1.2rem;
+}
+
 .info-next {
+  grid-column: 1 / -1;
+  justify-self: start;
   min-width: 0;
-  margin-left: auto;
-  text-align: right;
+  margin-left: 0;
+  text-align: left;
+}
+
+.info-next .info-label {
+  margin-bottom: 0.5rem;
 }
 
 .next-task {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  align-items: baseline;
-  gap: 0 0.5rem;
+  align-items: center;
+  gap: 0 0.75rem;
   max-width: 100%;
-  padding: 0;
+  padding: 0.46rem 0.9rem 0.46rem 0.7rem;
   color: var(--text);
   text-align: right;
-  background: none;
-  border: 0;
+  background: var(--header);
+  border: 1px solid var(--divider);
+  border-radius: 0.5rem;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    var(--shadow-button);
 }
 
 .next-title {
+  align-self: center;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--text) 72%, var(--header));
   overflow-wrap: anywhere;
 }
 
-.next-task:hover .next-title {
-  text-decoration: underline;
+.next-alert {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0;
+  border-radius: 50%;
+  opacity: 0.72;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 8%);
+}
+
+.next-task:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    var(--shadow-button-raised);
+  transform: translateY(-1px);
 }
 
 .next-due {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-left: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: color-mix(in srgb, var(--text-muted) 72%, var(--header));
+  border-left: 1px solid var(--divider);
 }
 
 /* Amber only when it is urgent, matching the pills. */
 .next-due.today {
+  color: color-mix(in srgb, var(--warning) 72%, var(--header));
+}
+
+.next-task:hover .next-title {
+  color: var(--text);
+}
+
+.next-task:hover .next-alert {
+  opacity: 1;
+}
+
+.next-task:hover .next-due {
+  color: var(--text-muted);
+  border-left-color: var(--border-hover);
+}
+
+.next-task:hover .next-due.today {
   color: var(--warning);
+}
+
+.stats-strip {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--divider);
+}
+
+.stats-strip dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  overflow: hidden;
+  background: var(--tab-bar);
+  border: 1px solid var(--divider);
+  border-radius: 0.75rem;
+  box-shadow: inset 0 2px 5px rgb(5 7 20 / 35%);
+}
+
+.stat {
+  --stat-accent: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 0.75rem 0 1rem;
+  background: color-mix(in srgb, var(--container) 92%, black);
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--divider);
+}
+
+.stat dt {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.stat-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--stat-accent);
+  background: color-mix(in srgb, var(--stat-accent) 18%, transparent);
+  border-radius: 0.4rem;
+}
+
+.stat-icon-svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.stat-label {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.stat dd {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  padding-right: 0.25rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stat-overdue {
+  --stat-accent: var(--error);
+}
+
+.stat-overdue dd {
+  color: var(--error);
+}
+
+.stat-today {
+  --stat-accent: var(--warning);
+}
+
+.stat-today dd {
+  color: var(--warning);
+}
+
+.stat-completed {
+  --stat-accent: var(--success);
+}
+
+.stat-completed dd {
+  color: var(--success);
+}
+
+.content-wrapper {
+  padding: 0.5rem;
 }
 
 /* Narrow screens have less room to spare around the tasks. */
@@ -233,6 +436,28 @@ header h1 {
 
   .content {
     padding-inline: 0.625rem;
+  }
+
+  .info-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .info-strip > .progress {
+    justify-self: start;
+    width: max-content;
+    text-align: left;
+  }
+
+  .stats-strip dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--divider);
   }
 }
 

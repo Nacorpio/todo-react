@@ -14,6 +14,9 @@ A to-do list for people who want to keep track of a set of tasks, and see at a g
 - Open a task to see its details, mark it as complete or delete it
 - Complete or delete a task with buttons that appear when you hover over it
 - Search tasks by title
+- Edit an existing task
+- Overview counts for active, overdue, due today and completed tasks
+- Replace the list with demonstration tasks, after a confirmation
 - See how many tasks are completed
 - See today's date and the next deadline, and open that task from there
 - Undo completing a task

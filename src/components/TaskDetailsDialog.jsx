@@ -1,18 +1,18 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { confirmDelete } from '../tasks.js'
 import { useToday } from '../useToday.js'
-import { getTaskDuration, getDueStatus } from '../utils/taskDates'
+import { formatDate, getTaskDuration, getDueStatus } from '../utils/taskDates'
 
 /**
  * Shows the details of one task, with actions to complete or delete it.
  * The dialog is open when `task` is set.
- * @param {*} props The props: task, onComplete, onReopen, onDelete and onClose.
+ * @param {*} props The props: task, onComplete, onReopen, onEdit, onDelete and onClose.
  */
-function TaskDetailsDialog({ task, onComplete, onReopen, onDelete, onClose }) {
+function TaskDetailsDialog({ task, onComplete, onReopen, onEdit, onDelete, onClose }) {
   const dialogRef = useRef(null)
   const today = useToday()
 
-  useEffect(() => 
+  useLayoutEffect(() => 
   {
     const dialog = dialogRef.current
 
@@ -39,7 +39,12 @@ function TaskDetailsDialog({ task, onComplete, onReopen, onDelete, onClose }) {
   }
 
   return (
-    <dialog ref={dialogRef} onClose={onClose}>
+    <dialog
+      ref={dialogRef}
+      className="task-details-dialog"
+      style={{ viewTransitionName: task ? `task-${task.id}` : 'none' }}
+      onClose={onClose}
+    >
       {task && (
         <div className="task-form">
           <h2 className="details-title">
@@ -51,28 +56,28 @@ function TaskDetailsDialog({ task, onComplete, onReopen, onDelete, onClose }) {
             {task.createdDate && (
               <>
                 <dt>Created date</dt>
-                <dd>{task.createdDate}</dd>
+                <dd>{formatDate(task.createdDate)}</dd>
               </>
             )}
 
             {task.startDate && (
               <>
                 <dt>Start date</dt>
-                <dd>{task.startDate}</dd>
+                <dd>{formatDate(task.startDate)}</dd>
               </>
             )}
 
             {task.dueDate && !task.completed && (
               <>
                 <dt>Due date</dt>
-                <dd>{task.dueDate}</dd>
+                <dd>{formatDate(task.dueDate)}</dd>
               </>
             )}
 
             {task.completedDate && (
               <>
                 <dt>Completed date</dt>
-                <dd>{task.completedDate}</dd>
+                <dd>{formatDate(task.completedDate)}</dd>
               </>
             )}
 
@@ -93,9 +98,12 @@ function TaskDetailsDialog({ task, onComplete, onReopen, onDelete, onClose }) {
             )}
           </dl>
 
-          <div className="actions">
+          <div className="actions details-actions">
             <button type="button" className="danger" onClick={handleDelete}>Delete</button>
-            <button type="button" onClick={onClose}>Close</button>
+            <div className="details-secondary-actions">
+              <button type="button" onClick={() => onEdit(task.id)}>Edit</button>
+              <button type="button" onClick={onClose}>Close</button>
+            </div>
             {task.completed ? (
               <button type="button" className="accent" onClick={handleReopen}>Undo completion</button>
             ) : (

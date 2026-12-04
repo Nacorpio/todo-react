@@ -13,6 +13,16 @@ dialog::backdrop {
   backdrop-filter: blur(6px);
 }
 
+::view-transition-group(*) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
 /* Create task form. */
 .task-form {
   display: flex;
@@ -37,7 +47,7 @@ dialog::backdrop {
   padding: 0.6rem 0.75rem;
   font: inherit;
   color: var(--text);
-  background: var(--bg-bottom);
+  background: color-mix(in srgb, var(--container) 92%, black);
   border: 1px solid var(--border);
   border-radius: 0.5rem;
 }
@@ -79,21 +89,30 @@ dialog::backdrop {
   overflow-wrap: anywhere;
 }
 
-dl {
+.details-actions {
+  align-items: center;
+}
+
+.details-secondary-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+dialog dl {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.5rem 1.5rem;
   margin: 0;
 }
 
-dt {
+dialog dt {
   margin-left: 1rem;
   padding-bottom: 0.15rem;
   color: var(--text-muted);
   font-size: 0.875rem;
 }
 
-dd {
+dialog dd {
   margin: 0;
   font-size: 0.875rem;
   text-align: right;
